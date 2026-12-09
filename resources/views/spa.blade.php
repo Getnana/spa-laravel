@@ -11,10 +11,9 @@
                 extend: {
                     colors: {
                         primary: {
-                            50: '#fafbea', 100: '#f0f2cc', 200: '#e0e49a', 300: '#c9cf60',
-                            400: '#b5bc3c', 500: '#A4AA26', 600: '#8c911d', 700: '#717517',
-                            800: '#5a5d12', 900: '#44460e',
-                        }
+                             50:  '#FAF6EF', 100: '#F2E7D3',  200: '#E5CEA5', 300: '#D5B67B', 400: '#C6A15B',   500: '#A67C3D',
+                             600: '#8A632E', 700: '#6B4726',  800: '#503320',   900: '#3B2418',  950: '#24150F',
+                        },
                     }
                 }
             }
@@ -29,11 +28,11 @@
 <body class="bg-gray-50 min-h-screen overscroll-none">
 
     <!-- Login Page -->
-    <div id="login-page" class="hidden min-h-screen flex items-center justify-center bg-primary-500 p-4">
+    <div id="login-page" class="hidden min-h-screen flex items-center justify-center bg-primary-300 p-4">
         <div class="w-full max-w-md">
             <div class="text-center mb-8">
                 <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center mx-auto mb-4 overflow-hidden p-1">
-                    <img src="/assets/img/logo spa.png" alt="Logo" class="w-full h-full object-cover rounded-full">
+                    <img src="/assets/img/logo spa.png" alt="Logo" class="w-40 h-40 object-contain p-2">
                 </div>
                 <h1 class="text-3xl font-bold text-white">SPA Monitoring</h1>
                 <p class="text-white/70 mt-2">Sistem Manajemen Spa</p>
