@@ -104,4 +104,8 @@ Route::prefix('api')->middleware('spa.auth')->group(function () {
 });
 
 Route::view('/', 'spa');
+Route::get('/company-profile', [\App\Http\Controllers\PublicCompanyProfileController::class, 'index']);
+Route::post('/company-profile/booking', [\App\Http\Controllers\PublicCompanyProfileController::class, 'storeBooking']);
+Route::post('/company-profile/checkout', [\App\Http\Controllers\PublicCompanyProfileController::class, 'storeCheckout']);
+Route::post('/company-profile/partnership', [\App\Http\Controllers\PublicCompanyProfileController::class, 'storePartnership']);
 Route::get('/{path}', fn () => view('spa'))->where('path', '(?!api(?:/|$)).*');

@@ -58,6 +58,15 @@
                         Masuk
                     </button>
                 </form>
+ HEAD
+                <div class="mt-5 pt-4 border-t border-gray-100 text-center">
+                    <a href="/company-profile" class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-700 hover:text-primary-800 hover:underline transition">
+                        <span>Lihat Company Profile &amp; Menu Layanan Spa</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+ bce6f42d21eaf8b6c0a707cb1e15e70135305906
             </div>
         </div>
     </div>
