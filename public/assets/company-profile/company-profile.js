@@ -2,7 +2,62 @@
 (function () {
     'use strict';
 
-    const CSRF_TOKEN = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+    function getMetaCsrfToken() {
+        return document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+    }
+
+    function getXsrfCookie() {
+        const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/);
+        return match ? decodeURIComponent(match[1]) : '';
+    }
+
+    async function refreshCsrfToken() {
+        try {
+            const res = await fetch('/company-profile', {
+                credentials: 'same-origin',
+                cache: 'no-store'
+            });
+            if (res.ok) {
+                const html = await res.text();
+                const match = html.match(/<meta\s+name=["']csrf-token["']\s+content=["']([^"']+)["']/i);
+                const metaEl = document.querySelector('meta[name="csrf-token"]');
+                if (match?.[1] && metaEl) {
+                    metaEl.setAttribute('content', match[1]);
+                }
+            }
+        } catch {}
+    }
+
+    async function postJsonWithCsrf(url, payload, hasRetried = false) {
+        const headers = {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest'
+        };
+        const xsrf = getXsrfCookie();
+        if (xsrf) {
+            headers['X-XSRF-TOKEN'] = xsrf;
+        } else {
+            const metaToken = getMetaCsrfToken();
+            if (metaToken) headers['X-CSRF-TOKEN'] = metaToken;
+        }
+
+        const res = await fetch(url, {
+            method: 'POST',
+            headers,
+            credentials: 'same-origin',
+            body: JSON.stringify(payload)
+        });
+
+        if (res.status === 419 && !hasRetried) {
+            await refreshCsrfToken();
+            return postJsonWithCsrf(url, payload, true);
+        }
+
+        let json = {};
+        try { json = await res.json(); } catch {}
+        return { res, json };
+    }
 
     // -------------------------------------------------------------------------
     // 1. BOOT DATA FROM LARAVEL + CURATED SPA FALLBACKS
@@ -18,75 +73,89 @@
 
     const BOOT = readBootPayload();
 
-    // Authentic Spa Photos (Zero hairspray/shampoo images)
+    // Authentic, Modest Spa Photos Mapped to Specific Treatments
     const SPA_IMAGES = {
         hero: '/assets/company-profile/hero-spa.jpg',
+        heroRoom: '/assets/company-profile/hero-spa-room.jpg',
         sanctuary: '/assets/company-profile/spa-sanctuary.jpg',
-        aroma: '/assets/company-profile/spa-aroma.jpg',
+        aroma: '/assets/company-profile/treat-aromatherapy.jpg',
         reflexology: '/assets/company-profile/spa-reflexology.jpg',
-        hotStone: '/assets/company-profile/spa-hot-stone.jpg'
+        hotStone: '/assets/company-profile/treat-hot-stone.jpg',
+        thai: '/assets/company-profile/spa-thai.jpg',
+        bamboo: '/assets/company-profile/treat-bamboo.jpg',
+        bambooLeg: '/assets/company-profile/treat-bamboo-leg.jpg',
+        floralRose: '/assets/company-profile/treat-floral-rose.jpg',
+        bodyScrub: '/assets/company-profile/treat-body-scrub.jpg',
+        coupleRoom: '/assets/company-profile/treat-couple-room.jpg',
+        packageSuite: '/assets/company-profile/treat-package-suite.jpg',
+        tropicalGarden: '/assets/company-profile/treat-tropical-garden.jpg',
+        tropicalResort: '/assets/company-profile/treat-tropical-resort.jpg',
+        fourHandSuite: '/assets/company-profile/treat-4hand-suite.jpg',
+        batikHand: '/assets/company-profile/OIP.webp',
+        guaSha: '/assets/company-profile/spa-head-massage.jpg',
+        botanicalSerum: '/assets/company-profile/prod-serum.jpg'
     };
 
     const FALLBACK_SERVICES = [
         {
             id: 1,
-            name: 'Traditional Javanese Massage',
+            name: 'Balinese Body Massage - Essential',
             category_name: 'Body Massage',
             duration_minutes: 60,
-            price: 185000,
+            price: 199000,
             image: SPA_IMAGES.hero,
-            description: 'Pijat tradisional Nusantara dengan teknik tekanan terukur dan minyak hangat untuk melemaskan otot kaku serta memulihkan energi tubuh.',
+            description: 'Pijat tradisional Bali dengan teknik tekanan terukur dan minyak hangat untuk melemaskan otot kaku serta memulihkan energi tubuh.',
             benefits: 'Melancarkan sirkulasi darah, meredakan pegal leher dan punggung, serta membantu kualitas tidur lebih nyenyak.'
         },
         {
             id: 2,
-            name: 'Foot Reflexology & Herbal Soak',
-            category_name: 'Reflexology',
+            name: 'Authentic Foot Reflexology - Essential',
+            category_name: 'Foot Massage / Reflexology',
             duration_minutes: 60,
-            price: 145000,
+            price: 199000,
             image: SPA_IMAGES.reflexology,
-            description: 'Diawali rendaman kaki air hangat serai dan jeruk purut, dilanjutkan terapi titik refleksi telapak kaki hingga betis.',
+            description: 'Diawali rendaman kaki air hangat herbal, dilanjutkan terapi titik refleksi telapak kaki hingga betis.',
             benefits: 'Mengurangi rasa lelah setelah beraktivitas, menstimulasi saraf kaki, dan memberikan efek ringan pada langkah kaki.'
         },
         {
             id: 3,
-            name: 'Warm Hot Stone Therapy',
-            category_name: 'Hot Stone & Aroma',
-            duration_minutes: 90,
-            price: 275000,
-            image: SPA_IMAGES.hotStone,
-            description: 'Terapi batu vulkanik basalt hangat yang diletakkan dan dipijat lembut di sepanjang punggung serta bahu untuk relaksasi mendalam.',
-            benefits: 'Melepas ketegangan otot dalam, meredakan stres, dan menghangatkan tubuh secara menyeluruh.'
+            name: 'Bamboo Massage - Essential',
+            category_name: 'Body Massage',
+            duration_minutes: 60,
+            price: 259000,
+            image: SPA_IMAGES.bamboo,
+            description: 'Terapi pijat menggunakan batang bambu hangat yang digulirkan lembut di sepanjang otot punggung serta bahu.',
+            benefits: 'Melepas ketegangan otot dalam, melancarkan aliran limfatik, dan memberikan relaksasi menyeluruh.'
         },
         {
             id: 4,
-            name: 'Aromatherapy Essential Massage',
-            category_name: 'Hot Stone & Aroma',
-            duration_minutes: 75,
-            price: 235000,
-            image: SPA_IMAGES.aroma,
-            description: 'Kombinasi pijatan lembut berirama dan pilihan minyak esensial alami (lavender, serai, atau eucalyptus) untuk ketenangan pikiran.',
-            benefits: 'Menenangkan sistem saraf, melembapkan kulit kering, dan menghadirkan kesegaran aroma spa.'
+            name: 'Romantic Floral Massage',
+            category_name: 'Package Massage',
+            duration_minutes: 150,
+            price: 649000,
+            image: SPA_IMAGES.floralRose,
+            description: 'Ritual spa romantis dengan pijat relaksasi, rendaman kelopak mawar segar, dan keharuman aromaterapi alami.',
+            benefits: 'Menenangkan pikiran, melembapkan kulit, dan menghadirkan pengalaman relaksasi istimewa.'
         },
         {
             id: 5,
-            name: 'Lulur Rempah & Body Scrub Ritual',
-            category_name: 'Body Scrub & Ritual',
-            duration_minutes: 90,
-            price: 260000,
-            image: SPA_IMAGES.aroma,
-            description: 'Perawatan eksfoliasi tubuh dengan racikan lulur rempah alami dan pijat relaksasi untuk mengangkat sel kulit mati secara lembut.',
+            name: 'Body Scrub',
+            category_name: 'Additional Treatment',
+            duration_minutes: 30,
+            price: 99000,
+            image: SPA_IMAGES.bodyScrub,
+            description: 'Perawatan eksfoliasi tubuh dengan racikan lulur rempah alami untuk mengangkat sel kulit mati secara lembut.',
             benefits: 'Kulit terasa lebih halus, cerah alami, lembut, dan wangi segar rempah Nusantara.'
         },
         {
             id: 6,
-            name: 'Family & Couple Sanctuary Package',
-            category_name: 'Paket Spa Keluarga',
-            duration_minutes: 120,
-            price: 495000,
-            image: SPA_IMAGES.sanctuary,
-            description: 'Paket relaksasi lengkap di suite privat untuk pasangan atau keluarga: Traditional Massage, Foot Reflexology, dan minuman jahe hangat.',
-            benefits: 'Momen quality time yang menenangkan bersama keluarga dalam privasi dan kenyamanan penuh.'
+            name: 'Thai Full Body Massage - Essential',
+            category_name: 'Body Massage',
+            duration_minutes: 60,
+            price: 249000,
+            image: SPA_IMAGES.thai,
+            description: 'Teknik peregangan tubuh dan penekanan titik energi ala Thailand menggunakan matras nyaman dengan busana spa.',
+            benefits: 'Meningkatkan fleksibilitas sendi, meredakan kekakuan otot, dan menyegarkan postur tubuh.'
         }
     ];
 
@@ -94,7 +163,7 @@
         {
             id: null,
             name: 'Sari Wulandari',
-            specialty: 'Traditional Javanese & Deep Tissue',
+            specialty: 'Traditional Balinese & Deep Tissue',
             status: 'active',
             schedule_days: 'Sen - Sab',
             schedule_time: '09:00 - 18:00',
@@ -114,7 +183,7 @@
         {
             id: null,
             name: 'Rani Kusuma',
-            specialty: 'Hot Stone & Aromatherapy',
+            specialty: 'Bamboo & Aromatherapy',
             status: 'active',
             schedule_days: 'Rab - Min',
             schedule_time: '11:00 - 20:00',
@@ -135,12 +204,107 @@
 
     function pickSpaImage(serviceName, categoryName, idx) {
         const text = `${serviceName || ''} ${categoryName || ''}`.toLowerCase();
-        if (text.includes('reflex') || text.includes('kaki') || text.includes('foot')) return SPA_IMAGES.reflexology;
-        if (text.includes('stone') || text.includes('batu')) return SPA_IMAGES.hotStone;
-        if (text.includes('scrub') || text.includes('lulur') || text.includes('aroma') || text.includes('essential')) return SPA_IMAGES.aroma;
-        if (text.includes('couple') || text.includes('family') || text.includes('suite') || text.includes('paket')) return SPA_IMAGES.sanctuary;
-        const pool = [SPA_IMAGES.hero, SPA_IMAGES.sanctuary, SPA_IMAGES.aroma, SPA_IMAGES.reflexology, SPA_IMAGES.hotStone];
+        if (text.includes('add on bamboo')) return SPA_IMAGES.bambooLeg;
+        if (text.includes('bamboo')) return SPA_IMAGES.bamboo;
+        if (text.includes('rose') || text.includes('floral')) return SPA_IMAGES.floralRose;
+        if (text.includes('couple room')) return SPA_IMAGES.coupleRoom;
+        if (text.includes('tropical garden')) return SPA_IMAGES.tropicalGarden;
+        if (text.includes('tropical')) return SPA_IMAGES.tropicalResort;
+        if (text.includes('4 hand body')) return SPA_IMAGES.fourHandSuite;
+        if (text.includes('4 hand foot')) return SPA_IMAGES.batikHand;
+        if (text.includes('4 in 1')) return SPA_IMAGES.hotStone;
+        if (text.includes('thai')) return SPA_IMAGES.thai;
+        if (text.includes('gua sha') || text.includes('scrapping')) return SPA_IMAGES.guaSha;
+        if (text.includes('scrub') || text.includes('lulur')) return SPA_IMAGES.bodyScrub;
+        if (text.includes('cupping') || text.includes('bo guan')) return SPA_IMAGES.botanicalSerum;
+        if (text.includes('ear candle')) return SPA_IMAGES.heroRoom;
+        if (text.includes('neck back') || text.includes('shoulder')) return SPA_IMAGES.sanctuary;
+        if (text.includes('package body')) return SPA_IMAGES.packageSuite;
+        if (text.includes('reflex') || text.includes('foot')) return SPA_IMAGES.reflexology;
+        if (text.includes('aroma')) return SPA_IMAGES.aroma;
+        if (text.includes('balinese')) return SPA_IMAGES.hero;
+
+        const pool = [
+            SPA_IMAGES.hero,
+            SPA_IMAGES.aroma,
+            SPA_IMAGES.reflexology,
+            SPA_IMAGES.thai,
+            SPA_IMAGES.bamboo,
+            SPA_IMAGES.floralRose,
+            SPA_IMAGES.bodyScrub,
+            SPA_IMAGES.coupleRoom
+        ];
         return pool[idx % pool.length];
+    }
+
+    function getServiceFamily(name) {
+        return String(name || '')
+            .toLowerCase()
+            .replace(/\s*\((soft|strong)\)/g, '')
+            .replace(/\s*-\s*(essential|signature|ultimate|express|classic|weekday|weekend|half bloom|full bloom)\s*$/g, '')
+            .trim();
+    }
+
+    function selectDiversePreview(items, limit) {
+        if (items.length <= limit) return items;
+
+        const byCategory = new Map();
+        items.forEach(item => {
+            const cat = item.category_name || 'Lainnya';
+            if (!byCategory.has(cat)) byCategory.set(cat, []);
+            byCategory.get(cat).push(item);
+        });
+
+        const picked = [];
+        const usedIds = new Set();
+        const usedFamilies = new Set();
+        const usedImages = new Set();
+
+        // Pass 1: Round-robin across categories for unique family + unique image
+        let added = true;
+        while (picked.length < limit && added) {
+            added = false;
+            for (const list of byCategory.values()) {
+                if (picked.length >= limit) break;
+                const match = list.find(item => {
+                    const fam = getServiceFamily(item.name);
+                    return !usedIds.has(item.id) && !usedFamilies.has(fam) && !usedImages.has(item.image);
+                });
+                if (match) {
+                    picked.push(match);
+                    usedIds.add(match.id);
+                    usedFamilies.add(getServiceFamily(match.name));
+                    usedImages.add(match.image);
+                    added = true;
+                }
+            }
+        }
+
+        // Pass 2: Fill remaining slots with unique families if fewer than limit
+        if (picked.length < limit) {
+            for (const item of items) {
+                if (picked.length >= limit) break;
+                const fam = getServiceFamily(item.name);
+                if (!usedIds.has(item.id) && !usedFamilies.has(fam)) {
+                    picked.push(item);
+                    usedIds.add(item.id);
+                    usedFamilies.add(fam);
+                }
+            }
+        }
+
+        // Pass 3: Fallback fill if still under limit
+        if (picked.length < limit) {
+            for (const item of items) {
+                if (picked.length >= limit) break;
+                if (!usedIds.has(item.id)) {
+                    picked.push(item);
+                    usedIds.add(item.id);
+                }
+            }
+        }
+
+        return picked;
     }
 
     const rawDbServices = Array.isArray(BOOT.spaServices) && BOOT.spaServices.length > 0 ? BOOT.spaServices : null;
@@ -165,8 +329,8 @@
         { src: SPA_IMAGES.hero, caption: 'Perlengkapan Terapi Alami, Handuk Hangat & Minyak Pijat' },
         { src: SPA_IMAGES.sanctuary, caption: 'Suite Perawatan Privat yang Tenang & Nyaman' },
         { src: SPA_IMAGES.reflexology, caption: 'Sesi Foot Reflexology Keluarga di The Infinity Spa' },
-        { src: SPA_IMAGES.hotStone, caption: 'Terapi Batu Basalt Hangat untuk Relaksasi Otot' },
-        { src: SPA_IMAGES.aroma, caption: 'Racikan Lulur Rempah & Minyak Esensial Alami' }
+        { src: SPA_IMAGES.coupleRoom, caption: 'Couple Suite Privat dengan Suasana Hangat' },
+        { src: SPA_IMAGES.aroma, caption: 'Minyak Esensial Alami & Rempah Pilihan' }
     ];
 
     const STORY_TABS = {
@@ -180,15 +344,20 @@
         ],
         hygiene: [
             'Setiap terapis menjalankan standar kebersihan ketat: sterilisasi alat, penggantian linen bersih untuk setiap tamu, dan konsultasi tingkat tekanan pijat sebelum sesi dimulai.',
-            'Seluruh jadwal terapis dan ketersediaan ruangan tercatat secara real-time di SPA Monitoring System untuk menjaga kenyamanan dan ketepatan waktu.'
+            'Seluruh jadwal terapis dan ruangan diatur terstruktur sehingga tamu dapat menikmati perawatan tepat waktu tanpa antre.'
         ]
     };
 
     // -------------------------------------------------------------------------
     // 2. STATE & HELPERS
     // -------------------------------------------------------------------------
+    const INITIAL_SERVICE_LIMIT = 6;
+    const INITIAL_THERAPIST_LIMIT = 4;
+
     let activeCategory = 'all';
     let searchKeyword = '';
+    let showAllServices = false;
+    let showAllTherapists = false;
     let galleryIdx = 0;
     let activeServiceInModal = null;
 
@@ -281,6 +450,7 @@
         container.querySelectorAll('[data-cat-filter]').forEach(btn => {
             btn.addEventListener('click', () => {
                 activeCategory = btn.getAttribute('data-cat-filter') || 'all';
+                showAllServices = false;
                 renderCategoryTabs();
                 renderServicesGrid();
             });
@@ -290,6 +460,9 @@
     function renderServicesGrid() {
         const grid = document.getElementById('services-catalog-grid');
         const empty = document.getElementById('services-empty');
+        const toggleWrap = document.getElementById('services-toggle-wrap');
+        const toggleLabel = document.getElementById('services-toggle-label');
+        const toggleIcon = document.getElementById('services-toggle-icon');
         if (!grid) return;
 
         const q = searchKeyword.trim().toLowerCase();
@@ -302,12 +475,34 @@
         if (filtered.length === 0) {
             grid.innerHTML = '';
             empty?.classList.remove('hidden');
+            toggleWrap?.classList.add('hidden');
             return;
         }
         empty?.classList.add('hidden');
 
-        grid.innerHTML = filtered.map((svc, idx) => `
-            <article class="spa-card overflow-hidden flex flex-col justify-between" data-aos="fade-up" data-aos-delay="${(idx % 3) * 100}">
+        const canCollapse = !q && filtered.length > INITIAL_SERVICE_LIMIT;
+        const visibleServices = (!showAllServices && canCollapse)
+            ? selectDiversePreview(filtered, INITIAL_SERVICE_LIMIT)
+            : filtered;
+
+        if (toggleWrap && toggleLabel && toggleIcon) {
+            if (canCollapse) {
+                toggleWrap.classList.remove('hidden');
+                if (showAllServices) {
+                    toggleLabel.textContent = 'Tampilkan Lebih Sedikit';
+                    toggleIcon.classList.add('rotate-180');
+                } else {
+                    const remaining = filtered.length - visibleServices.length;
+                    toggleLabel.textContent = `Lihat Semua Menu Treatment (+${remaining} lainnya)`;
+                    toggleIcon.classList.remove('rotate-180');
+                }
+            } else {
+                toggleWrap.classList.add('hidden');
+            }
+        }
+
+        grid.innerHTML = visibleServices.map((svc, idx) => `
+            <article class="spa-card overflow-hidden flex flex-col justify-between" data-aos="fade-up" data-aos-delay="${(idx % 3) * 90}">
                 <div>
                     <button type="button" data-open-service="${idx}" class="w-full h-52 overflow-hidden relative block group focus:outline-none">
                         <img src="${svc.image}" alt="${escapeHtml(svc.name)}" class="spa-card-img w-full h-full object-cover">
@@ -358,7 +553,7 @@
 
         grid.querySelectorAll('[data-open-service]').forEach(btn => {
             btn.addEventListener('click', () => {
-                const svc = filtered[Number(btn.getAttribute('data-open-service'))];
+                const svc = visibleServices[Number(btn.getAttribute('data-open-service'))];
                 if (svc) openServiceModal(svc);
             });
         });
@@ -368,6 +563,14 @@
         });
     }
 
+    document.getElementById('services-toggle-btn')?.addEventListener('click', () => {
+        showAllServices = !showAllServices;
+        renderServicesGrid();
+        if (!showAllServices) {
+            document.getElementById('layanan')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+
     document.getElementById('service-search')?.addEventListener('input', (e) => {
         searchKeyword = e.target.value || '';
         renderServicesGrid();
@@ -376,6 +579,7 @@
     document.getElementById('services-reset-btn')?.addEventListener('click', () => {
         activeCategory = 'all';
         searchKeyword = '';
+        showAllServices = false;
         const input = document.getElementById('service-search');
         if (input) input.value = '';
         renderCategoryTabs();
@@ -405,35 +609,74 @@
     // -------------------------------------------------------------------------
     function renderTherapists() {
         const grid = document.getElementById('therapists-grid');
+        const toggleWrap = document.getElementById('therapists-toggle-wrap');
+        const toggleLabel = document.getElementById('therapists-toggle-label');
+        const toggleIcon = document.getElementById('therapists-toggle-icon');
         if (!grid) return;
 
-        grid.innerHTML = THERAPISTS.map((t, idx) => {
+        const canCollapse = THERAPISTS.length > INITIAL_THERAPIST_LIMIT;
+        const visibleTherapists = (!showAllTherapists && canCollapse)
+            ? THERAPISTS.slice(0, INITIAL_THERAPIST_LIMIT)
+            : THERAPISTS;
+
+        if (toggleWrap && toggleLabel && toggleIcon) {
+            if (canCollapse) {
+                toggleWrap.classList.remove('hidden');
+                if (showAllTherapists) {
+                    toggleLabel.textContent = 'Tampilkan Lebih Sedikit';
+                    toggleIcon.classList.add('rotate-180');
+                } else {
+                    toggleLabel.textContent = `Lihat Semua Terapis (${THERAPISTS.length} Terapis)`;
+                    toggleIcon.classList.remove('rotate-180');
+                }
+            } else {
+                toggleWrap.classList.add('hidden');
+            }
+        }
+
+        grid.innerHTML = visibleTherapists.map((t, idx) => {
             const initials = String(t.name || 'T').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
             const isAvailable = t.status === 'active';
-            const badgeClass = isAvailable ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800';
+            const badgeClass = isAvailable
+                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80'
+                : 'bg-amber-50 text-amber-700 border border-amber-200/80';
+            const dotClass = isAvailable ? 'bg-emerald-500' : 'bg-amber-500';
             const badgeLabel = isAvailable ? 'Tersedia' : 'Sedang Cuti';
 
             return `
-                <article class="glass-card-3d rounded-2xl p-5 flex flex-col justify-between space-y-4" data-aos="fade-up" data-aos-delay="${(idx % 4) * 90}">
-                    <div class="space-y-3">
+                <article class="therapist-card rounded-3xl p-5 flex flex-col justify-between gap-4" data-aos="fade-up" data-aos-delay="${(idx % 4) * 80}">
+                    <div class="space-y-4">
                         <div class="flex items-center justify-between gap-2">
-                            <div class="w-12 h-12 rounded-2xl bg-primary-500 text-white font-bold text-base flex items-center justify-center shadow-md">
-                                ${escapeHtml(initials)}
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary-500 to-primary-700 text-white font-display text-xl font-bold flex items-center justify-center shadow-md ring-4 ring-primary-100/80 flex-shrink-0">
+                                    ${escapeHtml(initials)}
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 class="text-base font-bold text-gray-900 truncate">${escapeHtml(t.name)}</h3>
+                                    <p class="text-[11px] text-primary-700 font-semibold truncate">${escapeHtml(t.specialty)}</p>
+                                </div>
                             </div>
-                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeClass}">
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold ${badgeClass}">
+                                <span class="w-1.5 h-1.5 rounded-full ${dotClass}"></span>
                                 ${badgeLabel}
+                            </span>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50/90 border border-amber-200/70 text-[11px] font-bold text-amber-700">
+                                ★ ${Number(t.avg_rating || 4.9).toFixed(1)}
                             </span>
                         </div>
 
-                        <div>
-                            <h3 class="text-base font-bold text-gray-900">${escapeHtml(t.name)}</h3>
-                            <p class="text-xs text-primary-700 font-medium mt-0.5">${escapeHtml(t.specialty)}</p>
-                        </div>
-
-                        <div class="rounded-xl bg-[#fafbea]/90 border border-primary-100 p-3 text-xs space-y-1 text-gray-600">
-                            <div class="flex justify-between"><span>Jadwal</span><strong class="text-gray-800">${escapeHtml(t.schedule_days)}</strong></div>
-                            <div class="flex justify-between"><span>Jam Kerja</span><strong class="text-gray-800">${escapeHtml(t.schedule_time)}</strong></div>
-                            <div class="flex justify-between"><span>Rating</span><strong class="text-amber-600">★ ${Number(t.avg_rating || 4.9).toFixed(1)}</strong></div>
+                        <div class="rounded-2xl bg-[#f8f7ee] border border-primary-100/90 p-3 text-xs space-y-1.5 text-gray-600">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-gray-500">Hari Kerja</span>
+                                <strong class="text-gray-800 font-semibold">${escapeHtml(t.schedule_days)}</strong>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-gray-500">Jam Layanan</span>
+                                <strong class="text-gray-800 font-semibold">${escapeHtml(t.schedule_time)}</strong>
+                            </div>
                         </div>
                     </div>
 
@@ -459,6 +702,14 @@
         });
     }
 
+    document.getElementById('therapists-toggle-btn')?.addEventListener('click', () => {
+        showAllTherapists = !showAllTherapists;
+        renderTherapists();
+        if (!showAllTherapists) {
+            document.getElementById('terapis')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+
     // -------------------------------------------------------------------------
     // 6. STORY TABS, GALLERY & FAQ
     // -------------------------------------------------------------------------
@@ -472,10 +723,9 @@
                 b.classList.toggle('bg-primary-500', active);
                 b.classList.toggle('text-white', active);
                 b.classList.toggle('shadow-sm', active);
-                b.classList.toggle('bg-white', !active);
                 b.classList.toggle('text-gray-600', !active);
-                b.classList.toggle('border', !active);
-                b.classList.toggle('border-gray-200', !active);
+                b.classList.toggle('hover:text-primary-800', !active);
+                b.classList.toggle('hover:bg-primary-50/70', !active);
             });
 
             const panel = document.getElementById('story-panel-content');
@@ -514,12 +764,12 @@
             if (!item) return;
             const willOpen = !item.classList.contains('is-open');
             document.querySelectorAll('.faq-item').forEach(el => {
-                el.classList.remove('is-open', 'border-primary-200');
-                el.classList.add('border-gray-200');
+                el.classList.remove('is-open');
+                el.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
             });
             if (willOpen) {
-                item.classList.add('is-open', 'border-primary-200');
-                item.classList.remove('border-gray-200');
+                item.classList.add('is-open');
+                trigger.setAttribute('aria-expanded', 'true');
             }
         });
     });
@@ -536,7 +786,7 @@
     function populateBookingSelects() {
         if (bookServiceSelect) {
             bookServiceSelect.innerHTML = SERVICES.map(s =>
-                `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)} (${s.duration_minutes} mnt • ${fmtIdr(s.price)})</option>`
+                `<option value="${escapeHtml(s.name)}" data-sid="${s.id ?? ''}">${escapeHtml(s.name)} (${s.duration_minutes} mnt • ${fmtIdr(s.price)})</option>`
             ).join('');
         }
         if (bookTherapistSelect) {
@@ -548,10 +798,18 @@
         }
     }
 
+    function getLocalDateString() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+    }
+
     if (bookDateInput) {
-        const today = new Date().toISOString().split('T')[0];
+        const today = getLocalDateString();
         bookDateInput.min = today;
-        if (!bookDateInput.value) bookDateInput.value = today;
+        if (!bookDateInput.value || bookDateInput.value < today) bookDateInput.value = today;
     }
 
     function selectSpaTime(timeVal) {
@@ -598,10 +856,13 @@
         const submitBtn = document.getElementById('book-submit-btn');
         errBox?.classList.add('hidden');
 
+        const selectedServiceOpt = bookServiceSelect?.options[bookServiceSelect.selectedIndex];
+        const serviceIdAttr = selectedServiceOpt?.getAttribute('data-sid');
         const selectedOpt = bookTherapistSelect?.options[bookTherapistSelect.selectedIndex];
         const therapistIdAttr = selectedOpt?.getAttribute('data-tid');
 
         const payload = {
+            service_id: serviceIdAttr ? Number(serviceIdAttr) : null,
             service: bookServiceSelect?.value || '',
             therapist_id: therapistIdAttr ? Number(therapistIdAttr) : null,
             therapist_name: bookTherapistSelect?.value || '',
@@ -619,16 +880,7 @@
         }
 
         try {
-            const res = await fetch('/company-profile/booking', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json',
-                    'X-CSRF-TOKEN': CSRF_TOKEN
-                },
-                body: JSON.stringify(payload)
-            });
-            const json = await res.json();
+            const { res, json } = await postJsonWithCsrf('/company-profile/booking', payload);
             if (!res.ok || !json.status) {
                 const msg = json.message || Object.values(json.errors || {})[0]?.[0] || 'Periksa kembali data reservasi Anda.';
                 if (errBox) {
@@ -663,7 +915,11 @@
 
     document.getElementById('book-reset-btn')?.addEventListener('click', () => {
         bookForm?.reset();
-        if (bookDateInput) bookDateInput.value = new Date().toISOString().split('T')[0];
+        if (bookDateInput) {
+            const today = getLocalDateString();
+            bookDateInput.min = today;
+            bookDateInput.value = today;
+        }
         selectSpaTime('10:00');
         document.getElementById('book-success')?.classList.add('hidden');
         bookForm?.classList.remove('hidden');
@@ -696,16 +952,7 @@
         }
 
         try {
-            const res = await fetch('/company-profile/partnership', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json',
-                    'X-CSRF-TOKEN': CSRF_TOKEN
-                },
-                body: JSON.stringify(payload)
-            });
-            const json = await res.json();
+            const { res, json } = await postJsonWithCsrf('/company-profile/partnership', payload);
             if (!res.ok || !json.status) {
                 const msg = json.message || Object.values(json.errors || {})[0]?.[0] || 'Periksa kembali data Anda.';
                 if (errBox) {
@@ -781,6 +1028,24 @@
             ['service-modal', 'booking-modal', 'gallery-modal'].forEach(closeModal);
         }
     });
+
+    const heroHighlightEl = document.getElementById('hero-live-highlight');
+    const HERO_HIGHLIGHTS = [
+        'Reservasi anti-bentrok & pilihan terapis sesuai preferensi',
+        'Tersedia Single Suite, Couple Suite & Family Reflexology',
+        'Minyak aromaterapi hangat alami & terapis bersertifikat'
+    ];
+    if (heroHighlightEl && !prefersReducedMotion) {
+        let heroHighlightIdx = 0;
+        setInterval(() => {
+            heroHighlightEl.style.opacity = '0';
+            setTimeout(() => {
+                heroHighlightIdx = (heroHighlightIdx + 1) % HERO_HIGHLIGHTS.length;
+                heroHighlightEl.textContent = HERO_HIGHLIGHTS[heroHighlightIdx];
+                heroHighlightEl.style.opacity = '1';
+            }, 250);
+        }, 4200);
+    }
 
     renderCategoryTabs();
     renderServicesGrid();

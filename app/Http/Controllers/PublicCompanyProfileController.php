@@ -121,11 +121,12 @@ class PublicCompanyProfileController extends Controller
 
     /**
      * Handle direct web booking submission from the public Company Profile page,
-     * including optional therapist anti-double-booking validation against active bookings.
+     * saving customer, booking, service pivot, and notifications into the SPA dashboard database.
      */
     public function storeBooking(Request $request): JsonResponse
     {
         $validated = $request->validate([
+            'service_id'     => ['nullable', 'integer'],
             'service'        => ['required', 'string', 'max:120'],
             'therapist_id'   => ['nullable', 'integer'],
             'therapist_name' => ['nullable', 'string', 'max:100'],
@@ -145,42 +146,177 @@ class PublicCompanyProfileController extends Controller
             'contact.min'                 => 'No. HP atau email minimal 5 karakter.',
         ]);
 
+        $startTime = strlen($validated['booking_time']) === 5
+            ? $validated['booking_time'] . ':00'
+            : $validated['booking_time'];
+
+        $serviceRow = null;
+        if (!empty($validated['service_id'])) {
+            $serviceRow = DB::table('services')
+                ->where('id', (int) $validated['service_id'])
+                ->where('is_active', 1)
+                ->whereNull('deleted_at')
+                ->first();
+        }
+        if (!$serviceRow) {
+            $serviceRow = DB::table('services')
+                ->where('name', $validated['service'])
+                ->where('is_active', 1)
+                ->whereNull('deleted_at')
+                ->first();
+        }
+
+        $serviceId = $serviceRow ? (int) $serviceRow->id : null;
+        $durationMinutes = $serviceRow ? max(15, (int) ($serviceRow->duration_minutes ?? 60)) : 60;
+        $endTime = date('H:i:s', strtotime($startTime) + ($durationMinutes * 60));
+
+        $therapistId = !empty($validated['therapist_id']) ? (int) $validated['therapist_id'] : null;
+
         // Anti-double-booking check when a specific therapist from DB is chosen
-        if (!empty($validated['therapist_id'])) {
-            try {
-                $requestedTime = strlen($validated['booking_time']) === 5
-                    ? $validated['booking_time'] . ':00'
-                    : $validated['booking_time'];
+        if ($therapistId) {
+            $conflict = DB::table('bookings')
+                ->where('therapist_id', $therapistId)
+                ->where('booking_date', $validated['booking_date'])
+                ->whereNotIn('status', ['cancelled', 'no_show', 'awaiting_payment', 'completed'])
+                ->whereNull('deleted_at')
+                ->where('start_time', '<', $endTime)
+                ->whereRaw('COALESCE(end_time, ADDTIME(start_time, "01:00:00")) > ?', [$startTime])
+                ->exists();
 
-                $conflict = DB::table('bookings')
-                    ->where('therapist_id', (int) $validated['therapist_id'])
-                    ->where('booking_date', $validated['booking_date'])
-                    ->whereIn('status', ['pending', 'confirmed', 'in_progress'])
-                    ->whereNull('deleted_at')
-                    ->where('start_time', '<=', $requestedTime)
-                    ->whereRaw('COALESCE(end_time, ADDTIME(start_time, "01:00:00")) > ?', [$requestedTime])
-                    ->exists();
-
-                if ($conflict) {
-                    return response()->json([
-                        'status'  => false,
-                        'message' => 'Terapis yang dipilih sudah memiliki jadwal booking pada jam tersebut. Silakan pilih jam lain atau pilih "Terapis Tersedia".',
-                    ], 422);
-                }
-            } catch (\Throwable $e) {
-                // Skip DB conflict check if database is not connected
+            if ($conflict) {
+                return response()->json([
+                    'status'  => false,
+                    'message' => 'Terapis yang dipilih sudah memiliki jadwal booking pada jam tersebut. Silakan pilih jam lain atau pilih "Terapis Tersedia".',
+                ], 422);
             }
         }
 
-        $bookingCode = 'SPA-' . now()->format('ymd') . '-' . strtoupper(Str::random(4));
+        $now = now()->format('Y-m-d H:i:s');
+        $contact = trim($validated['contact']);
+        $isEmail = filter_var($contact, FILTER_VALIDATE_EMAIL) !== false;
+        $email = $isEmail ? $contact : null;
+        $phone = $isEmail ? null : substr($contact, 0, 20);
+
+        $bookingCode = DB::transaction(function () use ($validated, $serviceId, $therapistId, $startTime, $endTime, $email, $phone, $now, $request) {
+            // Find existing customer by email/phone or create a new customer
+            $customerQuery = DB::table('customers')->whereNull('deleted_at');
+            if ($email) {
+                $customerQuery->where('email', $email);
+            } else {
+                $customerQuery->where('phone', $phone);
+            }
+            $existingCustomer = $customerQuery->first();
+
+            if ($existingCustomer) {
+                $customerId = (int) $existingCustomer->id;
+            } else {
+                $customerId = (int) DB::table('customers')->insertGetId([
+                    'name'           => $validated['name'],
+                    'phone'          => $phone,
+                    'email'          => $email,
+                    'total_visits'   => 0,
+                    'loyalty_points' => 0,
+                    'is_member'      => 0,
+                    'created_at'     => $now,
+                    'updated_at'     => $now,
+                ]);
+            }
+
+            // Generate booking code consistent with BookingModel::generateBookingCode
+            $prefix = 'BK-' . str_replace('-', '', $validated['booking_date']) . '-';
+            $lastBooking = DB::table('bookings')
+                ->where('booking_code', 'like', $prefix . '%')
+                ->orderBy('id', 'DESC')
+                ->first();
+            $nextNum = 1;
+            if ($lastBooking && !empty($lastBooking->booking_code)) {
+                $codeNum = (int) substr(strrchr((string) $lastBooking->booking_code, '-'), 1);
+                $nextNum = $codeNum + 1;
+            }
+            $generatedCode = $prefix . str_pad((string) $nextNum, 4, '0', STR_PAD_LEFT);
+
+            $createdBy = $request->session()->get('user_id');
+            if (!$createdBy) {
+                $fallbackUser = DB::table('users')
+                    ->whereIn('role', ['staff', 'owner'])
+                    ->where('is_active', 1)
+                    ->orderByRaw("FIELD(role, 'staff', 'owner')")
+                    ->first();
+                $createdBy = $fallbackUser ? (int) $fallbackUser->id : 1;
+            }
+
+            $bookingId = (int) DB::table('bookings')->insertGetId([
+                'booking_code' => $generatedCode,
+                'customer_id'  => $customerId,
+                'therapist_id' => $therapistId,
+                'room_id'      => null,
+                'service_id'   => $serviceId,
+                'status'       => 'pending',
+                'booking_date' => $validated['booking_date'],
+                'start_time'   => $startTime,
+                'end_time'     => $endTime,
+                'source'       => 'online',
+                'notes'        => $validated['notes'] ?? null,
+                'created_by'   => (int) $createdBy,
+                'created_at'   => $now,
+                'updated_at'   => $now,
+            ]);
+
+            if ($serviceId) {
+                DB::table('booking_services')->insert([
+                    'booking_id' => $bookingId,
+                    'service_id' => $serviceId,
+                    'created_at' => $now,
+                ]);
+            }
+
+            // Notify active owner & staff users so booking appears immediately in dashboard notifications
+            $notifyUsers = DB::table('users')
+                ->whereIn('role', ['owner', 'staff'])
+                ->where('is_active', 1)
+                ->pluck('id');
+
+            foreach ($notifyUsers as $uid) {
+                DB::table('notifications')->insert([
+                    'user_id'      => (int) $uid,
+                    'title'        => 'Booking Online Baru',
+                    'message'      => "Reservasi online {$generatedCode} dari {$validated['name']} ({$validated['service']}) pada {$validated['booking_date']} {$validated['booking_time']}.",
+                    'type'         => 'booking',
+                    'reference_id' => $bookingId,
+                    'is_read'      => 0,
+                    'created_at'   => $now,
+                ]);
+            }
+
+            if ($therapistId) {
+                $therapistUserId = DB::table('users')
+                    ->where('therapist_id', $therapistId)
+                    ->where('is_active', 1)
+                    ->whereNull('deleted_at')
+                    ->value('id');
+                if ($therapistUserId) {
+                    DB::table('notifications')->insert([
+                        'user_id'      => (int) $therapistUserId,
+                        'title'        => 'Booking Online Baru',
+                        'message'      => "Reservasi online {$generatedCode} dari {$validated['name']} pada {$validated['booking_date']} {$validated['booking_time']}.",
+                        'type'         => 'booking',
+                        'reference_id' => $bookingId,
+                        'is_read'      => 0,
+                        'created_at'   => $now,
+                    ]);
+                }
+            }
+
+            return $generatedCode;
+        });
 
         return response()->json([
             'status'  => true,
-            'message' => 'Permintaan reservasi spa berhasil dicatat.',
+            'message' => 'Permintaan reservasi spa berhasil dicatat dan masuk ke dashboard.',
             'data'    => [
                 'booking_code'   => $bookingCode,
                 'service'        => $validated['service'],
-                'therapist_name' => $validated['therapist_name'] ?: 'Terapis Tersedia (Otomatis)',
+                'therapist_name' => !empty($validated['therapist_name']) ? $validated['therapist_name'] : 'Terapis Tersedia (Otomatis)',
                 'booking_date'   => $validated['booking_date'],
                 'booking_time'   => $validated['booking_time'],
                 'name'           => $validated['name'],
@@ -246,36 +382,94 @@ class PublicCompanyProfileController extends Controller
     }
 
     /**
-     * Handle partnership inquiry form submission.
+     * Handle partnership / group inquiry form submission,
+     * saving it to audit_logs (inquiries stream) and notifying active owner & staff users.
      */
     public function storePartnership(Request $request): JsonResponse
     {
         $validated = $request->validate([
             'name'             => ['required', 'string', 'min:2', 'max:100'],
-            'business_name'    => ['required', 'string', 'min:2', 'max:120'],
+            'business_name'    => ['nullable', 'string', 'max:120'],
             'email'            => ['required', 'email', 'max:120'],
             'phone'            => ['required', 'string', 'min:6', 'max:30'],
             'partnership_type' => ['required', 'string', 'max:60'],
             'message'          => ['required', 'string', 'min:10', 'max:1000'],
         ], [
-            'name.required'          => 'Nama lengkap wajib diisi.',
-            'business_name.required' => 'Nama salon / spa / perusahaan wajib diisi.',
-            'email.required'         => 'Email bisnis wajib diisi.',
-            'email.email'            => 'Format email tidak valid.',
-            'phone.required'         => 'Nomor telepon / WhatsApp wajib diisi.',
-            'message.required'       => 'Pesan proposal wajib diisi minimal 10 karakter.',
-            'message.min'            => 'Pesan proposal minimal 10 karakter.',
+            'name.required'       => 'Nama lengkap wajib diisi.',
+            'email.required'      => 'Email wajib diisi.',
+            'email.email'         => 'Format email tidak valid.',
+            'phone.required'      => 'Nomor telepon / WhatsApp wajib diisi.',
+            'message.required'    => 'Pesan wajib diisi minimal 10 karakter.',
+            'message.min'         => 'Pesan minimal 10 karakter.',
         ]);
 
+        $now = now()->format('Y-m-d H:i:s');
         $refCode = 'PRT-' . now()->format('ymd') . '-' . strtoupper(Str::random(4));
+        $businessName = isset($validated['business_name']) && trim($validated['business_name']) !== ''
+            ? trim($validated['business_name'])
+            : null;
+
+        DB::transaction(function () use ($validated, $businessName, $refCode, $now, $request) {
+            $payload = [
+                'reference_code' => $refCode,
+                'name'           => trim($validated['name']),
+                'business_name'  => $businessName,
+                'email'          => trim($validated['email']),
+                'phone'          => trim($validated['phone']),
+                'inquiry_type'   => trim($validated['partnership_type']),
+                'message'        => trim($validated['message']),
+                'status'         => 'new',
+                'admin_notes'    => null,
+                'handled_by'     => null,
+                'handled_at'     => null,
+                'created_at'     => $now,
+                'updated_at'     => $now,
+            ];
+
+            $inquiryId = (int) DB::table('audit_logs')->insertGetId([
+                'user_id'    => $request->session()->get('user_id') ?: null,
+                'user_name'  => trim($validated['name']),
+                'action'     => 'inquiry_create',
+                'table_name' => 'inquiries',
+                'record_id'  => null,
+                'old_values' => null,
+                'new_values' => json_encode($payload, JSON_UNESCAPED_UNICODE),
+                'ip_address' => $request->ip(),
+                'user_agent' => substr((string) $request->userAgent(), 0, 500),
+                'created_at' => $now,
+            ]);
+
+            $notifyUsers = DB::table('users')
+                ->whereIn('role', ['owner', 'staff'])
+                ->where('is_active', 1)
+                ->whereNull('deleted_at')
+                ->pluck('id');
+
+            $senderLabel = $businessName
+                ? "{$validated['name']} ({$businessName})"
+                : $validated['name'];
+            $snippet = Str::limit(trim($validated['message']), 90);
+
+            foreach ($notifyUsers as $uid) {
+                DB::table('notifications')->insert([
+                    'user_id'      => (int) $uid,
+                    'title'        => 'Pesan / Paket Grup Baru',
+                    'message'      => "[{$refCode}] {$senderLabel} — {$validated['partnership_type']}: \"{$snippet}\"",
+                    'type'         => 'system',
+                    'reference_id' => $inquiryId,
+                    'is_read'      => 0,
+                    'created_at'   => $now,
+                ]);
+            }
+        });
 
         return response()->json([
             'status'  => true,
-            'message' => 'Pengajuan partnership Anda telah diterima tim kami.',
+            'message' => 'Pesan Anda berhasil dikirim dan masuk ke dashboard tim kami.',
             'data'    => [
                 'reference_code'   => $refCode,
                 'name'             => $validated['name'],
-                'business_name'    => $validated['business_name'],
+                'business_name'    => $businessName,
                 'partnership_type' => $validated['partnership_type'],
             ],
         ]);

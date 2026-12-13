@@ -17,6 +17,29 @@ pages['login'] = {
 
         const usernameInput = form.username;
         const passwordInput = form.password;
+        const togglePasswordBtn = form.querySelector('#toggle-login-password');
+        const eyeOpenIcon = form.querySelector('#icon-eye-open');
+        const eyeClosedIcon = form.querySelector('#icon-eye-closed');
+
+        if (passwordInput) {
+            passwordInput.type = 'password';
+        }
+        eyeOpenIcon?.classList.remove('hidden');
+        eyeClosedIcon?.classList.add('hidden');
+        if (togglePasswordBtn) {
+            togglePasswordBtn.setAttribute('aria-pressed', 'false');
+            togglePasswordBtn.setAttribute('aria-label', 'Tampilkan password');
+        }
+        if (togglePasswordBtn && passwordInput) {
+            togglePasswordBtn.addEventListener('click', () => {
+                const isHidden = passwordInput.type === 'password';
+                passwordInput.type = isHidden ? 'text' : 'password';
+                eyeOpenIcon?.classList.toggle('hidden', isHidden);
+                eyeClosedIcon?.classList.toggle('hidden', !isHidden);
+                togglePasswordBtn.setAttribute('aria-pressed', String(isHidden));
+                togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Sembunyikan password' : 'Tampilkan password');
+            });
+        }
 
         usernameInput.addEventListener('input', () => this.clearFieldError(usernameInput));
         passwordInput.addEventListener('input', () => this.clearFieldError(passwordInput));
@@ -93,11 +116,12 @@ pages['login'] = {
     setFieldError(input, message) {
         input.classList.add('border-red-500', 'focus:ring-red-500', 'focus:border-red-500');
         input.classList.remove('border-gray-300', 'focus:ring-primary-500', 'focus:border-primary-500');
-        let hint = input.parentElement.querySelector('.field-error');
+        const wrapper = input.closest('.login-field') || input.parentElement;
+        let hint = wrapper.querySelector('.field-error');
         if (!hint) {
             hint = document.createElement('p');
             hint.className = 'field-error text-red-500 text-xs mt-1';
-            input.parentElement.appendChild(hint);
+            wrapper.appendChild(hint);
         }
         hint.textContent = message;
     },
@@ -105,7 +129,8 @@ pages['login'] = {
     clearFieldError(input) {
         input.classList.remove('border-red-500', 'focus:ring-red-500', 'focus:border-red-500');
         input.classList.add('border-gray-300', 'focus:ring-primary-500', 'focus:border-primary-500');
-        const hint = input.parentElement.querySelector('.field-error');
+        const wrapper = input.closest('.login-field') || input.parentElement;
+        const hint = wrapper.querySelector('.field-error');
         if (hint) hint.remove();
     },
 

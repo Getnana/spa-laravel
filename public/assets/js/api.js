@@ -2,7 +2,11 @@ const api = {
     baseUrl: '/api',
     csrfToken: () => decodeURIComponent(document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/)?.[1] || ''),
 
-    async request(method, endpoint, data = null) {
+    async request(method, endpoint, data = null, hasRetriedCsrf = false) {
+        if (method !== 'GET' && !api.csrfToken()) {
+            try { await fetch('/', { credentials: 'same-origin', cache: 'no-store' }); } catch {}
+        }
+
         const headers = {
             'X-Requested-With': 'XMLHttpRequest',
             'X-XSRF-TOKEN': api.csrfToken(),
@@ -20,6 +24,11 @@ const api = {
 
         try {
             const response = await fetch(`${this.baseUrl}${endpoint}`, options);
+
+            if (response.status === 419 && !hasRetriedCsrf) {
+                await fetch('/', { credentials: 'same-origin', cache: 'no-store' });
+                return api.request(method, endpoint, data, true);
+            }
 
             if (!response.ok) {
                 if (response.status === 401 && endpoint !== '/auth/me' && endpoint !== '/auth/login') {

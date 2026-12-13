@@ -32,7 +32,7 @@
             }
         }
     </script>
-    <link rel="stylesheet" href="/assets/company-profile/company-profile.css?v=5">
+    <link rel="stylesheet" href="/assets/company-profile/company-profile.css?v=7">
 </head>
 <body class="bg-[#f5f3ea] text-gray-800 antialiased selection:bg-primary-200 selection:text-primary-900">
 
@@ -108,19 +108,13 @@
     </header>
 
     <main>
-        <!-- 2. HERO SECTION WITH CINEMATIC SPA VIDEO BACKGROUND -->
+        <!-- 2. HERO SECTION WITH SERENE SPA ROOM IMAGE BACKGROUND -->
         <section id="beranda" class="hero-video-section relative overflow-hidden text-white min-h-[88vh] flex items-center">
-            <!-- Fallback Animated Poster Layer -->
+            <!-- Animated Spa Room Background Layer -->
             <div class="pointer-events-none absolute inset-0 overflow-hidden">
-                <img src="/assets/company-profile/hero-spa.jpg" alt="" aria-hidden="true"
+                <img src="/assets/company-profile/hero-spa-room.jpg" alt="" aria-hidden="true"
                      class="hero-kenburns w-full h-full object-cover object-center">
             </div>
-
-            <!-- Looping Cinematic Spa Video -->
-            <video id="hero-bg-video" autoplay muted loop playsinline preload="metadata" poster="/assets/company-profile/hero-spa.jpg"
-                class="pointer-events-none absolute inset-0 w-full h-full object-cover object-center scale-[1.03]">
-                <source src="/assets/company-profile/hero-spa.mp4" type="video/mp4">
-            </video>
 
             <!-- Refined Dark Olive Gradient Overlay for High Typography Contrast -->
             <div class="pointer-events-none absolute inset-0 hero-video-overlay"></div>
@@ -138,11 +132,11 @@
                         </div>
 
                         <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.65rem] font-semibold leading-[1.06] tracking-tight text-white drop-shadow-md">
-                            Waktunya Rileks &amp; Manjakan Tubuh Bersama Keluarga
+                            Hadirkan Waktu Rileks &amp; Manjakan kenyamanan Diri Bersama Keluarga
                         </h1>
 
                         <p class="text-sm sm:text-base text-white/90 max-w-xl leading-relaxed font-normal drop-shadow-sm">
-                            Lepas lelah dan kembalikan kesegaran tubuhmu di The Infinity. Nikmati pijat tradisional Nusantara, refleksi, hingga terapi batu panas bersama terapis profesional kami dalam suasana private yang tenang.
+                          Ruang Nyaman untuk Bersantai dan Memanjakan Diri. Nikmati pijat tradisional Nusantara, refleksi, hingga terapi batu panas bersama terapis profesional kami dalam suasana private yang tenang.
                         </p>
 
                         <div class="flex flex-wrap items-center gap-3.5 pt-1">
@@ -195,21 +189,28 @@
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"></div>
 
                                 <!-- Floating Glass Overlay Pill -->
-                                <div class="absolute bottom-3.5 left-3.5 right-3.5 bg-white/92 backdrop-blur-md border border-white/80 rounded-2xl p-3.5 sm:p-4 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                    <div>
-                                        <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#7e8938]">
-                                            • WELLNESS &amp; SANCTUARY
+                                <div class="hero-live-pill absolute bottom-3.5 left-3.5 right-3.5 bg-white/95 backdrop-blur-md border border-white rounded-2xl p-4 sm:p-4.5 shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+                                    <div class="space-y-1 min-w-0">
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-100 text-[10px] font-bold uppercase tracking-[0.14em] text-primary-800">
+                                                <span class="relative flex h-2 w-2">
+                                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                                                </span>
+                                                Wellness &amp; Sanctuary
+                                            </span>
+                                            <span class="text-[11px] font-semibold text-emerald-700">Siap Melayani</span>
+                                        </div>
+                                        <p class="text-sm sm:text-base font-bold text-gray-900">
+                                            Buka Setiap Hari <span class="text-primary-600 mx-1">•</span> 09.00 – 21.00 WIB
                                         </p>
-                                        <p class="text-sm sm:text-base font-bold text-gray-900 mt-0.5">
-                                            Buka Setiap Hari • 09.00 – 21.00 WIB
-                                        </p>
-                                        <p class="text-[11px] sm:text-xs text-gray-500 mt-0.5">
+                                        <p id="hero-live-highlight" class="text-xs text-gray-600 font-medium transition-opacity duration-300">
                                             Reservasi anti-bentrok &amp; pilihan terapis sesuai preferensi
                                         </p>
                                     </div>
                                     <button type="button" id="open-gallery-hero-btn"
-                                        class="btn-elevated px-4 py-2.5 rounded-xl bg-[#8d9638] hover:bg-[#7b842e] text-white text-xs font-semibold whitespace-nowrap self-start sm:self-center">
-                                        Lihat Galeri
+                                        class="btn-elevated px-4 py-2.5 rounded-xl bg-[#8d9638] hover:bg-[#7b842e] text-white text-xs font-semibold whitespace-nowrap self-start sm:self-center shadow-md">
+                                        Lihat Galeri →
                                     </button>
                                 </div>
                             </div>
@@ -224,56 +225,71 @@
             <!-- Parallax Soft Spa Backdrop -->
             <div class="pointer-events-none absolute inset-0 overflow-hidden">
                 <img src="/assets/company-profile/spa-aroma.jpg" alt="" aria-hidden="true" data-parallax="0.14"
-                     class="parallax-img w-full h-[125%] -top-[12%] relative object-cover opacity-[0.14] blur-[2px]">
-                <div class="absolute inset-0 bg-gradient-to-b from-[#f6f4ea]/85 via-[#faf8f0]/75 to-[#f3f0e2]/90"></div>
-                <div class="absolute inset-0 bg-noise-subtle opacity-30"></div>
+                     class="parallax-img w-full h-[125%] -top-[12%] relative object-cover opacity-[0.11] blur-[2px]">
+                <div class="absolute inset-0 bg-gradient-to-b from-[#f6f4ea]/90 via-[#faf8f0]/80 to-[#f3f0e2]/92"></div>
+                <div class="absolute inset-0 bg-noise-subtle opacity-25"></div>
             </div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="grid lg:grid-cols-12 gap-10 items-center">
-                    <!-- Left: Authentic 3D Elevated Spa Gallery Collage -->
-                    <div class="lg:col-span-6 grid grid-cols-12 gap-4" data-aos="fade-right" data-aos-duration="800">
-                        <div class="col-span-7">
-                            <button type="button" id="open-gallery-btn" class="glass-card-3d group relative w-full rounded-2xl overflow-hidden block text-left">
-                                <img src="/assets/company-profile/spa-sanctuary.jpg"
-                                     alt="Suite Pijat Privat The Infinity Spa"
-                                     class="w-full h-72 sm:h-84 object-cover group-hover:scale-105 transition duration-700">
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"></div>
-                                <span class="absolute bottom-3 left-3 px-3.5 py-1.5 rounded-xl bg-white/90 backdrop-blur-md text-xs font-semibold text-gray-800 shadow-lg">
-                                    Suite Terapi Privat →
-                                </span>
-                            </button>
-                        </div>
-                        <div class="col-span-5 flex flex-col gap-4">
-                            <div class="glass-card-3d rounded-2xl overflow-hidden flex-1 group">
-                                <img src="/assets/company-profile/spa-aroma.jpg"
-                                     alt="Lulur Rempah & Minyak Esensial Spa"
-                                     class="w-full h-36 sm:h-[158px] object-cover group-hover:scale-105 transition duration-700">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Left: Balanced 3D Elevated Spa Gallery Collage -->
+                    <div class="lg:col-span-6" data-aos="fade-right" data-aos-duration="800">
+                        <div class="grid grid-cols-12 gap-3.5 sm:gap-4 h-[340px] sm:h-[420px]">
+                            <div class="col-span-7 h-full">
+                                <button type="button" id="open-gallery-btn"
+                                    class="glass-card-3d group relative w-full h-full rounded-3xl overflow-hidden block text-left">
+                                    <img src="/assets/company-profile/spa-sanctuary.jpg"
+                                         alt="Suite Pijat Privat The Infinity Spa"
+                                         class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent"></div>
+                                    <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                                        <span class="px-3.5 py-1.5 rounded-xl bg-white/95 backdrop-blur-md text-xs font-semibold text-gray-800 shadow-lg">
+                                            Suite Terapi Privat →
+                                        </span>
+                                    </div>
+                                </button>
                             </div>
-                            <div class="glass-card-3d rounded-2xl overflow-hidden flex-1 group">
-                                <img src="/assets/company-profile/spa-reflexology.jpg"
-                                     alt="Layanan Foot Reflexology Keluarga"
-                                     class="w-full h-36 sm:h-[158px] object-cover group-hover:scale-105 transition duration-700">
+                            <div class="col-span-5 grid grid-rows-2 gap-3.5 sm:gap-4 h-full">
+                                <div class="glass-card-3d relative rounded-2xl overflow-hidden group h-full">
+                                    <img src="/assets/company-profile/spa-aroma.jpg"
+                                         alt="Lulur Rempah & Minyak Esensial Spa"
+                                         class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"></div>
+                                    <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-sm text-[11px] font-semibold text-gray-800 shadow">
+                                        Aromaterapi Alami
+                                    </span>
+                                </div>
+                                <div class="glass-card-3d relative rounded-2xl overflow-hidden group h-full">
+                                    <img src="/assets/company-profile/spa-reflexology.jpg"
+                                         alt="Layanan Foot Reflexology Keluarga"
+                                         class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"></div>
+                                    <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-sm text-[11px] font-semibold text-gray-800 shadow">
+                                        Refleksi Keluarga
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Right: Story & Interactive Tabs -->
-                    <div class="lg:col-span-6 space-y-5" data-aos="fade-left" data-aos-duration="800" data-aos-delay="100">
-                        <div>
-                            <span class="text-xs font-bold uppercase tracking-[0.2em] text-primary-700">Tentang The Infinity Spa</span>
-                            <h2 class="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-1">
+                    <div class="lg:col-span-6 space-y-6" data-aos="fade-left" data-aos-duration="800" data-aos-delay="100">
+                        <div class="space-y-2.5">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-100/80 border border-primary-300/60 text-[11px] font-bold uppercase tracking-[0.18em] text-primary-800">
+                                Tentang The Infinity Spa
+                            </span>
+                            <h2 class="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-bold text-gray-900 leading-[1.14]">
                                 Kenyamanan Spa Keluarga dengan Pelayanan Profesional
                             </h2>
                         </div>
 
-                        <div class="flex flex-wrap gap-2">
-                            <button type="button" data-story-tab="philosophy" class="story-tab btn-elevated px-4 py-2 rounded-xl text-xs font-semibold bg-primary-500 text-white transition">Filosofi Spa</button>
-                            <button type="button" data-story-tab="sanctuary" class="story-tab btn-elevated px-4 py-2 rounded-xl text-xs font-semibold bg-white/85 backdrop-blur-sm text-gray-700 border border-white hover:border-primary-400 transition">Ruang &amp; Fasilitas</button>
-                            <button type="button" data-story-tab="hygiene" class="story-tab btn-elevated px-4 py-2 rounded-xl text-xs font-semibold bg-white/85 backdrop-blur-sm text-gray-700 border border-white hover:border-primary-400 transition">Standar Terapi</button>
+                        <div class="inline-flex flex-wrap gap-2 p-1.5 rounded-2xl bg-white/75 backdrop-blur-sm border border-primary-200/60 shadow-sm">
+                            <button type="button" data-story-tab="philosophy" class="story-tab px-4 py-2 rounded-xl text-xs font-semibold bg-primary-500 text-white shadow-sm transition">Filosofi Spa</button>
+                            <button type="button" data-story-tab="sanctuary" class="story-tab px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:text-primary-800 hover:bg-primary-50/70 transition">Ruang &amp; Fasilitas</button>
+                            <button type="button" data-story-tab="hygiene" class="story-tab px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:text-primary-800 hover:bg-primary-50/70 transition">Standar Terapi</button>
                         </div>
 
-                        <div id="story-panel-content" class="glass-panel rounded-2xl p-5 space-y-3 text-sm text-gray-700 leading-relaxed">
+                        <div id="story-panel-content" class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3 text-sm text-gray-700 leading-relaxed">
                             <p>
                                 The Infinity Family Massage &amp; Reflexology hadir sebagai ruang pemulihan bagi individu maupun keluarga. Setiap sesi pijat dirancang untuk meredakan ketegangan otot, melancarkan peredaran darah, dan mengembalikan kebugaran tubuh.
                             </p>
@@ -282,18 +298,39 @@
                             </p>
                         </div>
 
-                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
-                            <div class="glass-card-3d rounded-xl p-3.5">
-                                <p class="text-xs font-bold text-primary-800">100% Minyak Alami</p>
-                                <p class="text-[11px] text-gray-600 mt-0.5">Minyak esensial hangat &amp; aman di kulit</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+                            <div class="glass-card-3d rounded-2xl p-4 flex items-start gap-3 sm:block sm:space-y-1.5">
+                                <span class="w-8 h-8 rounded-xl bg-primary-100 text-primary-700 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <p class="text-xs font-bold text-primary-900">100% Minyak Alami</p>
+                                    <p class="text-[11px] text-gray-600 mt-0.5 leading-snug">Minyak esensial hangat &amp; aman di kulit</p>
+                                </div>
                             </div>
-                            <div class="glass-card-3d rounded-xl p-3.5">
-                                <p class="text-xs font-bold text-primary-800">Ruang Privat</p>
-                                <p class="text-[11px] text-gray-600 mt-0.5">Suite Single, Couple &amp; Family</p>
+                            <div class="glass-card-3d rounded-2xl p-4 flex items-start gap-3 sm:block sm:space-y-1.5">
+                                <span class="w-8 h-8 rounded-xl bg-primary-100 text-primary-700 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"/>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <p class="text-xs font-bold text-primary-900">Ruang Privat</p>
+                                    <p class="text-[11px] text-gray-600 mt-0.5 leading-snug">Suite Single, Couple &amp; Family</p>
+                                </div>
                             </div>
-                            <div class="glass-card-3d rounded-xl p-3.5 col-span-2 sm:col-span-1">
-                                <p class="text-xs font-bold text-primary-800">Jadwal Teratur</p>
-                                <p class="text-[11px] text-gray-600 mt-0.5">Bebas antre &amp; anti double-booking</p>
+                            <div class="glass-card-3d rounded-2xl p-4 flex items-start gap-3 sm:block sm:space-y-1.5">
+                                <span class="w-8 h-8 rounded-xl bg-primary-100 text-primary-700 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <p class="text-xs font-bold text-primary-900">Jadwal Teratur</p>
+                                    <p class="text-[11px] text-gray-600 mt-0.5 leading-snug">Bebas antre &amp; tepat waktu</p>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -312,19 +349,19 @@
             </div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10" data-aos="fade-up">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8" data-aos="fade-up">
                     <div>
                         <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#d5de74]">Layanan Spa</span>
                         <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Menu Treatment The Infinity Spa</h2>
                         <p class="text-sm text-white/75 mt-1.5 max-w-xl">
-                            Pilih perawatan tubuh, refleksi, dan paket relaksasi sesuai kebutuhan Anda.
+                            Menampilkan pilihan treatment unggulan. Klik lihat semua atau pilih kategori untuk menjelajahi seluruh menu kami.
                         </p>
                     </div>
 
                     <div class="flex flex-col sm:flex-row sm:items-center gap-3">
                         <div class="relative">
                             <input id="service-search" type="search" placeholder="Cari layanan spa..."
-                                class="w-full sm:w-60 pl-9 pr-3 py-2.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/25 text-xs sm:text-sm text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-[#d5de74] focus:border-[#d5de74] transition">
+                                class="w-full sm:w-64 pl-9 pr-3 py-2.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/25 text-xs sm:text-sm text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-[#d5de74] focus:border-[#d5de74] transition">
                             <svg class="w-4 h-4 text-white/65 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0Z"/>
                             </svg>
@@ -337,6 +374,17 @@
 
                 <!-- Dynamic Services Grid -->
                 <div id="services-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+                <!-- Show All / Collapse Toggle -->
+                <div id="services-toggle-wrap" class="hidden mt-10 text-center">
+                    <button type="button" id="services-toggle-btn"
+                        class="btn-spa-gold btn-elevated inline-flex items-center gap-2.5 px-7 py-3 rounded-xl text-xs sm:text-sm font-bold text-gray-900 shadow-lg">
+                        <span id="services-toggle-label">Lihat Semua Menu Treatment</span>
+                        <svg id="services-toggle-icon" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+                        </svg>
+                    </button>
+                </div>
 
                 <!-- Empty State -->
                 <div id="services-empty" class="hidden text-center py-12 rounded-2xl border border-dashed border-white/25 bg-white/5 backdrop-blur-md mt-4">
@@ -353,123 +401,188 @@
         <section id="terapis" class="section-textured-warm relative overflow-hidden py-16 sm:py-24">
             <div class="pointer-events-none absolute inset-0 overflow-hidden">
                 <img src="/assets/company-profile/spa-reflexology.jpg" alt="" aria-hidden="true" data-parallax="0.12"
-                     class="parallax-img w-full h-[125%] -top-[12%] relative object-cover opacity-[0.12] blur-[3px]">
-                <div class="absolute inset-0 bg-gradient-to-tr from-[#f7f5eb]/90 via-[#eff1dd]/82 to-[#f8f6ed]/92"></div>
+                     class="parallax-img w-full h-[125%] -top-[12%] relative object-cover opacity-[0.10] blur-[3px]">
+                <div class="absolute inset-0 bg-gradient-to-tr from-[#f7f5eb]/92 via-[#eff1dd]/84 to-[#f8f6ed]/92"></div>
                 <div class="absolute inset-0 bg-noise-subtle opacity-25"></div>
             </div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10" data-aos="fade-up">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-primary-700">Tim Terapis</span>
-                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-1">Terapis Profesional &amp; Jadwal Kerja</h2>
-                        <p class="text-sm text-gray-600 mt-1.5 max-w-xl">
-                            Pilih terapis sesuai keahlian dan jadwal ketersediaan.
+                    <div class="space-y-2">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-100/80 border border-primary-300/60 text-[11px] font-bold uppercase tracking-[0.18em] text-primary-800">
+                            Tim Terapis
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-gray-900">Terapis Profesional &amp; Jadwal Kerja</h2>
+                        <p class="text-sm text-gray-600 max-w-xl">
+                            Pilih terapis berpengalaman sesuai keahlian dan jadwal ketersediaan yang Anda inginkan.
                         </p>
                     </div>
                     <button type="button" id="therapists-book-btn"
-                        class="btn-elevated px-5 py-2.5 rounded-xl border border-primary-300 bg-white/85 backdrop-blur-md hover:bg-primary-500 hover:text-white text-primary-800 text-xs font-semibold self-start md:self-auto transition">
+                        class="btn-elevated px-5 py-2.5 rounded-xl bg-primary-500 hover:bg-primary-600 text-white text-xs font-semibold shadow-sm self-start md:self-auto transition">
                         Reservasi Sekarang →
                     </button>
                 </div>
 
                 <div id="therapists-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+                <div id="therapists-toggle-wrap" class="hidden mt-9 text-center">
+                    <button type="button" id="therapists-toggle-btn"
+                        class="btn-elevated inline-flex items-center gap-2 px-6 py-2.5 rounded-xl border border-primary-300 bg-white/90 hover:bg-primary-500 hover:text-white text-primary-800 text-xs font-semibold shadow-sm transition">
+                        <span id="therapists-toggle-label">Lihat Semua Terapis</span>
+                        <svg id="therapists-toggle-icon" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+                        </svg>
+                    </button>
+                </div>
             </div>
         </section>
 
         <!-- 6. FAQ & FORMULIR PERTANYAAN / PAKET GRUP (Unified Textured Parallax Glass Section) -->
         <section id="reservasi-info" class="section-textured-stone relative overflow-hidden py-16 sm:py-24 border-t border-primary-200/60">
             <div class="pointer-events-none absolute inset-0 overflow-hidden">
-                <img src="/assets/company-profile/spa-hot-stone.jpg" alt="" aria-hidden="true" data-parallax="0.12"
-                     class="parallax-img w-full h-[125%] -top-[12%] relative object-cover opacity-[0.14] blur-[3px]">
+                <img src="/assets/company-profile/hero-spa.jpg" alt="" aria-hidden="true" data-parallax="0.12"
+                     class="parallax-img w-full h-[125%] -top-[12%] relative object-cover opacity-[0.12] blur-[3px]">
                 <div class="absolute inset-0 bg-gradient-to-br from-[#f2efe2]/90 via-[#faf9f2]/85 to-[#e9ebd4]/90"></div>
                 <div class="absolute inset-0 bg-noise-subtle opacity-25"></div>
             </div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="mb-10" data-aos="fade-up">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-primary-700">Informasi &amp; Bantuan</span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-1">Panduan Singkat &amp; Hubungi Kami</h2>
+                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-10" data-aos="fade-up">
+                    <div>
+                        <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-primary-700">
+                            <span class="w-5 h-[2px] bg-primary-500 rounded-full"></span>
+                            Informasi &amp; Bantuan
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-gray-900 mt-1.5">Panduan Singkat &amp; Hubungi Kami</h2>
+                    </div>
+                    <!-- Quick 3-Step Journey Pill -->
+                    <div class="inline-flex flex-wrap items-center gap-2 bg-white/75 backdrop-blur-md border border-white/90 rounded-2xl px-3.5 py-2 shadow-sm text-[11px] font-semibold text-gray-700">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-primary-50 text-primary-800">
+                            <span class="w-4 h-4 rounded-full bg-primary-500 text-white text-[10px] font-bold flex items-center justify-center">1</span>
+                            Pilih Layanan
+                        </span>
+                        <span class="text-primary-400">→</span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-primary-50 text-primary-800">
+                            <span class="w-4 h-4 rounded-full bg-primary-500 text-white text-[10px] font-bold flex items-center justify-center">2</span>
+                            Atur Jadwal
+                        </span>
+                        <span class="text-primary-400">→</span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-primary-50 text-primary-800">
+                            <span class="w-4 h-4 rounded-full bg-primary-500 text-white text-[10px] font-bold flex items-center justify-center">3</span>
+                            Datang &amp; Relaksasi
+                        </span>
+                    </div>
                 </div>
 
                 <div class="grid lg:grid-cols-12 gap-8 items-start">
-                    <!-- Left: Concise FAQ + Payment Pills -->
-                    <div class="lg:col-span-6 space-y-6" data-aos="fade-right" data-aos-duration="800">
+                    <!-- Left: Silky-Smooth Concise FAQ + Payment Pills -->
+                    <div class="lg:col-span-6 space-y-5" data-aos="fade-right" data-aos-duration="800">
                         <div class="space-y-3" id="faq-accordion">
-                            <div class="faq-item is-open glass-card-3d rounded-2xl overflow-hidden">
-                                <button type="button" class="faq-trigger w-full px-5 py-4 flex items-center justify-between text-left gap-4">
-                                    <span class="text-sm font-semibold text-gray-900">Bagaimana cara reservasi?</span>
-                                    <svg class="faq-chevron w-4 h-4 text-primary-700 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
-                                    </svg>
+                            <div class="faq-item faq-card is-open rounded-2xl overflow-hidden">
+                                <button type="button" aria-expanded="true" class="faq-trigger w-full px-5 py-4 flex items-center justify-between text-left gap-3.5">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <span class="faq-num w-7 h-7 rounded-xl border border-primary-200 bg-primary-50 text-primary-700 text-xs font-bold flex items-center justify-center flex-shrink-0">01</span>
+                                        <span class="text-sm font-semibold text-gray-900">Bagaimana cara reservasi?</span>
+                                    </div>
+                                    <span class="faq-chevron-wrap w-7 h-7 rounded-full bg-gray-100/80 text-primary-700 flex items-center justify-center flex-shrink-0">
+                                        <svg class="faq-chevron w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+                                        </svg>
+                                    </span>
                                 </button>
                                 <div class="faq-content">
-                                    <div class="faq-inner px-5 pb-4 text-xs sm:text-sm text-gray-600 leading-relaxed">
-                                        Klik tombol <strong>Booking Sekarang</strong>, pilih layanan, terapis, tanggal, dan jam kedatangan.
+                                    <div class="faq-inner pl-[3.75rem] pr-5 pb-4 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                        Klik tombol <strong>Reservasi Spa</strong>, lalu pilih layanan, terapis, tanggal, dan jam kedatangan yang diinginkan.
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="faq-item glass-card-3d rounded-2xl overflow-hidden">
-                                <button type="button" class="faq-trigger w-full px-5 py-4 flex items-center justify-between text-left gap-4">
-                                    <span class="text-sm font-semibold text-gray-900">Bisa pilih terapis sendiri?</span>
-                                    <svg class="faq-chevron w-4 h-4 text-primary-700 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
-                                    </svg>
+                            <div class="faq-item faq-card rounded-2xl overflow-hidden">
+                                <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 py-4 flex items-center justify-between text-left gap-3.5">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <span class="faq-num w-7 h-7 rounded-xl border border-primary-200 bg-primary-50 text-primary-700 text-xs font-bold flex items-center justify-center flex-shrink-0">02</span>
+                                        <span class="text-sm font-semibold text-gray-900">Bisa pilih terapis sendiri?</span>
+                                    </div>
+                                    <span class="faq-chevron-wrap w-7 h-7 rounded-full bg-gray-100/80 text-primary-700 flex items-center justify-center flex-shrink-0">
+                                        <svg class="faq-chevron w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+                                        </svg>
+                                    </span>
                                 </button>
                                 <div class="faq-content">
-                                    <div class="faq-inner px-5 pb-4 text-xs sm:text-sm text-gray-600 leading-relaxed">
-                                        Bisa. Pilih terapis di bagian <strong>Terapis</strong> atau langsung saat mengisi form booking.
+                                    <div class="faq-inner pl-[3.75rem] pr-5 pb-4 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                        Bisa. Pilih terapis favorit Anda di bagian <strong>Terapis</strong> atau langsung saat mengisi form booking.
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="faq-item glass-card-3d rounded-2xl overflow-hidden">
-                                <button type="button" class="faq-trigger w-full px-5 py-4 flex items-center justify-between text-left gap-4">
-                                    <span class="text-sm font-semibold text-gray-900">Kapan sebaiknya datang sebelum jadwal?</span>
-                                    <svg class="faq-chevron w-4 h-4 text-primary-700 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
-                                    </svg>
+                            <div class="faq-item faq-card rounded-2xl overflow-hidden">
+                                <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 py-4 flex items-center justify-between text-left gap-3.5">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <span class="faq-num w-7 h-7 rounded-xl border border-primary-200 bg-primary-50 text-primary-700 text-xs font-bold flex items-center justify-center flex-shrink-0">03</span>
+                                        <span class="text-sm font-semibold text-gray-900">Kapan sebaiknya datang sebelum jadwal?</span>
+                                    </div>
+                                    <span class="faq-chevron-wrap w-7 h-7 rounded-full bg-gray-100/80 text-primary-700 flex items-center justify-center flex-shrink-0">
+                                        <svg class="faq-chevron w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+                                        </svg>
+                                    </span>
                                 </button>
                                 <div class="faq-content">
-                                    <div class="faq-inner px-5 pb-4 text-xs sm:text-sm text-gray-600 leading-relaxed">
-                                        Disarankan tiba 10–15 menit sebelum sesi dimulai.
+                                    <div class="faq-inner pl-[3.75rem] pr-5 pb-4 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                        Disarankan tiba 10–15 menit lebih awal untuk registrasi singkat dan menikmati welcome drink hangat.
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="faq-item glass-card-3d rounded-2xl overflow-hidden">
-                                <button type="button" class="faq-trigger w-full px-5 py-4 flex items-center justify-between text-left gap-4">
-                                    <span class="text-sm font-semibold text-gray-900">Bagaimana cara ubah jadwal atau batal?</span>
-                                    <svg class="faq-chevron w-4 h-4 text-primary-700 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
-                                    </svg>
+                            <div class="faq-item faq-card rounded-2xl overflow-hidden">
+                                <button type="button" aria-expanded="false" class="faq-trigger w-full px-5 py-4 flex items-center justify-between text-left gap-3.5">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <span class="faq-num w-7 h-7 rounded-xl border border-primary-200 bg-primary-50 text-primary-700 text-xs font-bold flex items-center justify-center flex-shrink-0">04</span>
+                                        <span class="text-sm font-semibold text-gray-900">Bagaimana cara ubah jadwal atau batal?</span>
+                                    </div>
+                                    <span class="faq-chevron-wrap w-7 h-7 rounded-full bg-gray-100/80 text-primary-700 flex items-center justify-center flex-shrink-0">
+                                        <svg class="faq-chevron w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
+                                        </svg>
+                                    </span>
                                 </button>
                                 <div class="faq-content">
-                                    <div class="faq-inner px-5 pb-4 text-xs sm:text-sm text-gray-600 leading-relaxed">
-                                        Hubungi WhatsApp/resepsionis minimal 2 jam sebelum sesi dimulai.
+                                    <div class="faq-inner pl-[3.75rem] pr-5 pb-4 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                                        Hubungi resepsionis melalui WhatsApp atau kirim pesan di formulir samping minimal 2 jam sebelum sesi dimulai.
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="glass-panel rounded-2xl p-5 space-y-3">
-                            <p class="text-xs font-bold uppercase tracking-wider text-primary-800">Metode Pembayaran di Outlet</p>
+                        <div class="glass-panel rounded-2xl p-5 space-y-3.5">
+                            <div class="flex items-center justify-between">
+                                <p class="text-xs font-bold uppercase tracking-wider text-primary-800">Metode Pembayaran di Outlet</p>
+                                <span class="text-[11px] text-gray-500 font-medium">Bayar saat di tempat</span>
+                            </div>
                             <div class="grid grid-cols-2 gap-2.5 text-xs font-semibold text-gray-700">
-                                <div class="px-3 py-2.5 rounded-xl bg-white/85 border border-white flex items-center gap-2 shadow-sm">
-                                    <span class="w-2 h-2 rounded-full bg-primary-500"></span>
+                                <div class="payment-pill px-3.5 py-2.5 rounded-xl bg-white/85 border border-white flex items-center gap-2.5 shadow-sm">
+                                    <span class="w-7 h-7 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 3.75 9.375v-4.5ZM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 13.5 9.375v-4.5Z"/></svg>
+                                    </span>
                                     <span>QRIS</span>
                                 </div>
-                                <div class="px-3 py-2.5 rounded-xl bg-white/85 border border-white flex items-center gap-2 shadow-sm">
-                                    <span class="w-2 h-2 rounded-full bg-primary-500"></span>
+                                <div class="payment-pill px-3.5 py-2.5 rounded-xl bg-white/85 border border-white flex items-center gap-2.5 shadow-sm">
+                                    <span class="w-7 h-7 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18"/></svg>
+                                    </span>
                                     <span>Transfer Bank</span>
                                 </div>
-                                <div class="px-3 py-2.5 rounded-xl bg-white/85 border border-white flex items-center gap-2 shadow-sm">
-                                    <span class="w-2 h-2 rounded-full bg-primary-500"></span>
+                                <div class="payment-pill px-3.5 py-2.5 rounded-xl bg-white/85 border border-white flex items-center gap-2.5 shadow-sm">
+                                    <span class="w-7 h-7 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg>
+                                    </span>
                                     <span>Debit / Kredit</span>
                                 </div>
-                                <div class="px-3 py-2.5 rounded-xl bg-white/85 border border-white flex items-center gap-2 shadow-sm">
-                                    <span class="w-2 h-2 rounded-full bg-primary-500"></span>
+                                <div class="payment-pill px-3.5 py-2.5 rounded-xl bg-white/85 border border-white flex items-center gap-2.5 shadow-sm">
+                                    <span class="w-7 h-7 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"/></svg>
+                                    </span>
                                     <span>Tunai di Outlet</span>
                                 </div>
                             </div>
@@ -478,20 +591,28 @@
 
                     <!-- Right: Simple Inquiry / Group & Partnership Form -->
                     <div class="lg:col-span-6" id="kontak" data-aos="fade-left" data-aos-duration="800" data-aos-delay="120">
-                        <div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-xl">
-                            <h3 class="font-display text-2xl font-bold text-gray-900 mb-1">Pertanyaan &amp; Paket Grup</h3>
-                            <p class="text-xs text-gray-600 mb-5">Untuk reservasi keluarga besar, voucher, atau kemitraan.</p>
+                        <div class="glass-panel rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                            <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+                                <div>
+                                    <h3 class="font-display text-2xl font-bold text-gray-900">Pertanyaan &amp; Paket Grup</h3>
+                                    <p class="text-xs text-gray-600 mt-0.5">Untuk reservasi keluarga besar, voucher, atau kemitraan.</p>
+                                </div>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-emerald-700">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    Masuk ke Tim Kami
+                                </span>
+                            </div>
 
                             <form id="partnership-form" class="space-y-4">
                                 <div class="grid sm:grid-cols-2 gap-4">
                                     <div>
                                         <label for="partner-name" class="block text-xs font-semibold text-gray-700 mb-1.5">Nama Lengkap</label>
-                                        <input id="partner-name" type="text" required minlength="2" placeholder="Nama Anda"
+                                        <input id="partner-name" type="text" required minlength="2" value="{{ $memberSession['full_name'] ?? '' }}" placeholder="Nama Anda"
                                             class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-gray-200 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
                                     </div>
                                     <div>
-                                        <label for="partner-business" class="block text-xs font-semibold text-gray-700 mb-1.5">Keluarga / Instansi</label>
-                                        <input id="partner-business" type="text" required minlength="2" placeholder="Opsional / Nama grup"
+                                        <label for="partner-business" class="block text-xs font-semibold text-gray-700 mb-1.5">Keluarga / Instansi (Opsional)</label>
+                                        <input id="partner-business" type="text" placeholder="Opsional / Nama grup"
                                             class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-gray-200 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
                                     </div>
                                 </div>
@@ -514,6 +635,7 @@
                                     <select id="partner-type"
                                         class="w-full px-4 py-2.5 rounded-xl bg-white/90 border border-gray-200 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
                                         <option value="Reservasi Paket Keluarga">Reservasi Paket Keluarga</option>
+                                        <option value="Pertanyaan Umum & Layanan">Pertanyaan Umum &amp; Layanan</option>
                                         <option value="Voucher & Corporate Wellness">Voucher &amp; Paket Grup</option>
                                         <option value="Kemitraan Outlet Spa">Kemitraan Outlet Spa</option>
                                     </select>
@@ -556,45 +678,43 @@
     </main>
 
     <!-- 9. FOOTER -->
-    <footer class="bg-[#232712] text-white/85 pt-14 pb-10">
+    <footer class="bg-[#232712] text-white/85 pt-14 pb-8 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
-                <div class="md:col-span-5 space-y-3">
+            <div class="grid md:grid-cols-12 gap-8 lg:gap-12 pb-10 border-b border-white/10">
+                <div class="md:col-span-5 space-y-4">
                     <div class="flex items-center gap-3">
-                        <span class="w-11 h-11 rounded-full bg-white border-2 border-primary-400 p-0.5 flex items-center justify-center overflow-hidden">
+                        <span class="w-11 h-11 rounded-full bg-white border-2 border-primary-400 p-0.5 flex items-center justify-center overflow-hidden shadow-sm">
                             <img src="/assets/img/logo spa.png" alt="Logo The Infinity Spa" class="w-full h-full object-cover rounded-full">
                         </span>
                         <div>
-                            <p class="font-display text-2xl font-bold text-white">The Infinity</p>
-                            <p class="text-[11px] uppercase tracking-[0.18em] text-primary-300">Family Massage &amp; Reflexology</p>
+                            <p class="font-display text-2xl font-bold text-white leading-tight">The Infinity</p>
+                            <p class="text-[10px] uppercase tracking-[0.2em] text-primary-300 font-semibold">Family Massage &amp; Reflexology</p>
                         </div>
                     </div>
-                    <p class="text-xs text-white/70 max-w-sm leading-relaxed">
-                        Sanctuary pijat keluarga, refleksi, aromaterapi, dan perawatan tubuh alami yang terintegrasi dengan SPA Monitoring System.
+                    <p class="text-xs sm:text-[13px] text-white/70 max-w-sm leading-relaxed">
+                        Ruang relaksasi keluarga dengan layanan pijat tradisional, refleksi, aromaterapi, dan perawatan tubuh alami dalam suasana privat yang tenang.
                     </p>
                 </div>
 
-                <div class="md:col-span-3 space-y-2 text-xs">
+                <div class="md:col-span-3 space-y-2.5 text-xs">
                     <p class="font-bold uppercase tracking-wider text-white mb-3">Navigasi</p>
-                    <a href="#tentang" class="block text-white/70 hover:text-white transition">Tentang Kami</a>
-                    <a href="#layanan" class="block text-white/70 hover:text-white transition">Layanan &amp; Kategori Spa</a>
-                    <a href="#terapis" class="block text-white/70 hover:text-white transition">Terapis &amp; Jadwal</a>
-                    <a href="#reservasi-info" class="block text-white/70 hover:text-white transition">FAQ &amp; Hubungi Kami</a>
-                    <a href="/#/login" class="block text-primary-300 font-semibold hover:text-white transition">Portal Login / Dashboard →</a>
+                    <a href="#tentang" class="block text-white/70 hover:text-primary-200 transition">Tentang Kami</a>
+                    <a href="#layanan" class="block text-white/70 hover:text-primary-200 transition">Layanan Spa</a>
+                    <a href="#terapis" class="block text-white/70 hover:text-primary-200 transition">Tim Terapis</a>
+                    <a href="#reservasi-info" class="block text-white/70 hover:text-primary-200 transition">FAQ &amp; Hubungi Kami</a>
                 </div>
 
-                <div class="md:col-span-4 space-y-2 text-xs text-white/75">
-                    <p class="font-bold uppercase tracking-wider text-white mb-3">Outlet &amp; Operasional</p>
-                    <p>Jl. Kemang Harmoni No. 28, Jakarta Selatan</p>
-                    <p>Telepon / WhatsApp: (021) 789-4510</p>
-                    <p>Email: halo@theinfinityspa.id</p>
-                    <p>Buka Setiap Hari: 09.00 – 21.00 WIB</p>
+                <div class="md:col-span-4 space-y-2.5 text-xs text-white/75">
+                    <p class="font-bold uppercase tracking-wider text-white mb-3">Outlet &amp; Jam Operasional</p>
+                    <p class="leading-relaxed">Jl. Kemang Harmoni No. 28, Jakarta Selatan</p>
+                    <p>WhatsApp / Telepon: <span class="text-white font-medium">(021) 789-4510</span></p>
+                    <p>Email: <span class="text-white font-medium">halo@theinfinityspa.id</span></p>
+                    <p>Buka Setiap Hari: <span class="text-primary-300 font-semibold">09.00 – 21.00 WIB</span></p>
                 </div>
             </div>
 
-            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+            <div class="pt-6 text-center text-xs text-white/55">
                 <p>&copy; 2026 The Infinity Family Massage &amp; Reflexology. All rights reserved.</p>
-                <p>Terhubung dengan <a href="/#/login" class="text-primary-300 hover:underline">SPA Monitoring System</a></p>
             </div>
         </div>
     </footer>
@@ -786,6 +906,6 @@
     <!-- Safe Boot Payload from Laravel -->
     <script id="company-profile-boot" type="application/json">@json($bootPayload)</script>
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-    <script src="/assets/company-profile/company-profile.js?v=6"></script>
+    <script src="/assets/company-profile/company-profile.js?v=11"></script>
 </body>
 </html>

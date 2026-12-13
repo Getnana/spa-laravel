@@ -39,6 +39,7 @@ router.register({
     '#/audit-logs':                 { page: 'audit-logs/list', roles: ['owner'] },
     '#/settings/recaptcha':         { page: 'settings/recaptcha', roles: ['owner'] },
     '#/notifications':              { page: 'notifications/list', roles: ['owner', 'staff', 'therapist'] },
+    '#/inquiries':                  { page: 'inquiries/list', roles: ['owner', 'staff'] },
     '#/my-schedule':                { page: 'therapist-portal/schedule', roles: ['therapist'] },
     '#/my-bookings':                { page: 'therapist-portal/bookings', roles: ['therapist'] },
     '#/my-ratings':                 { page: 'therapist-portal/ratings', roles: ['therapist'] },

@@ -29,45 +29,56 @@
 <body class="bg-gray-50 min-h-screen overscroll-none">
 
     <!-- Login Page -->
-    <div id="login-page" class="hidden min-h-screen flex items-center justify-center bg-primary-500 p-4">
+    <div id="login-page" class="hidden min-h-screen flex items-center justify-center bg-gradient-to-br from-[#2a2f14] via-[#4c541d] to-[#747c22] p-4 sm:p-6">
         <div class="w-full max-w-md">
-            <div class="text-center mb-8">
-                <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center mx-auto mb-4 overflow-hidden p-1">
-                    <img src="/assets/img/logo spa.png" alt="Logo" class="w-full h-full object-cover rounded-full">
+            <div class="text-center mb-7">
+                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-3.5 overflow-hidden p-1 shadow-xl ring-4 ring-white/20">
+                    <img src="/assets/img/logo spa.png" alt="Logo The Infinity Spa" class="w-full h-full object-cover rounded-full">
                 </div>
-                <h1 class="text-3xl font-bold text-white">SPA Monitoring</h1>
-                <p class="text-white/70 mt-2">Sistem Manajemen Spa</p>
+                <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">The Infinity Spa</h1>
+                <p class="text-white/75 text-xs sm:text-sm mt-1">Portal Masuk Dashboard &amp; Manajemen</p>
             </div>
-            <div class="bg-white rounded-2xl shadow-2xl p-8">
-                <form id="login-form" class="space-y-5">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border border-white/60 p-7 sm:p-8">
+                <form id="login-form" class="space-y-4">
+                    <div class="login-field">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Username</label>
                         <input type="text" name="username" required
-                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
+                            class="w-full px-4 py-3 border border-gray-200 bg-gray-50/70 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
                             placeholder="Masukkan username">
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
-                        <input type="password" name="password" required
-                            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
-                            placeholder="Masukkan password">
+                    <div class="login-field">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1.5">Password</label>
+                        <div class="relative">
+                            <input type="password" name="password" required
+                                class="w-full px-4 py-3 pr-11 border border-gray-200 bg-gray-50/70 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
+                                placeholder="Masukkan password">
+                            <button type="button" id="toggle-login-password"
+                                aria-label="Tampilkan password" aria-pressed="false"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-gray-600 focus:outline-none">
+                                <svg id="icon-eye-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                                <svg id="icon-eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
-                    <div id="login-error" class="hidden text-red-600 text-sm bg-red-50 p-3 rounded-xl"></div>
+                    <div id="login-error" class="hidden text-red-600 text-xs bg-red-50 border border-red-200 p-3 rounded-xl"></div>
                     <div id="recaptcha-container" class="flex justify-center"></div>
                     <button type="submit"
                         class="w-full bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-4 rounded-xl transition duration-200 shadow-lg hover:shadow-xl">
                         Masuk
                     </button>
                 </form>
- HEAD
-                <div class="mt-5 pt-4 border-t border-gray-100 text-center">
+
+                <div class="mt-6 pt-4 border-t border-gray-100 text-center">
                     <a href="/company-profile" class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-700 hover:text-primary-800 hover:underline transition">
-                        <span>Lihat Company Profile &amp; Menu Layanan Spa</span>
-                        <span aria-hidden="true">→</span>
+                        <span aria-hidden="true">←</span>
+                        <span>Kembali ke Company Profile &amp; Menu Layanan Spa</span>
                     </a>
                 </div>
-
- bce6f42d21eaf8b6c0a707cb1e15e70135305906
             </div>
         </div>
     </div>
@@ -194,7 +205,7 @@
     <div id="toast-container" class="fixed top-3 right-3 left-3 md:left-auto md:right-4 md:top-4 z-[70] space-y-2 md:w-80"></div>
 
     <!-- Scripts -->
-    <script src="/assets/js/api.js?v=8"></script>
+    <script src="/assets/js/api.js?v=9"></script>
     <script src="/assets/js/auth.js?v=7"></script>
     <script src="/assets/js/components/modal.js?v=7"></script>
     <script src="/assets/js/components/toast.js?v=7"></script>
@@ -203,11 +214,11 @@
     <script src="/assets/js/components/chart.js?v=7"></script>
     <script src="/assets/js/components/skeleton.js?v=7"></script>
     <script src="/assets/js/components/confirm-dialog.js?v=7"></script>
-    <script src="/assets/js/components/sidebar.js?v=9"></script>
+    <script src="/assets/js/components/sidebar.js?v=10"></script>
     <script src="/assets/js/components/header.js?v=7"></script>
     <script src="/assets/js/router.js?v=7"></script>
-    <script src="/assets/js/pages-registry.js?v=10"></script>
-    <script src="/assets/js/pages/login.js?v=7"></script>
+    <script src="/assets/js/pages-registry.js?v=11"></script>
+    <script src="/assets/js/pages/login.js?v=8"></script>
     <script src="/assets/js/pages/dashboard/owner.js?v=7"></script>
     <script src="/assets/js/pages/bookings/list.js?v=11"></script>
     <script src="/assets/js/pages/bookings/form.js?v=10"></script>
@@ -234,6 +245,7 @@
     <script src="/assets/js/pages/reports/transactions.js?v=8"></script>
     <script src="/assets/js/pages/reports/therapist.js?v=8"></script>
     <script src="/assets/js/pages/notifications/list.js?v=7"></script>
+    <script src="/assets/js/pages/inquiries/list.js?v=1"></script>
     <script src="/assets/js/pages/therapist-portal/schedule.js?v=7"></script>
     <script src="/assets/js/pages/therapist-portal/bookings.js?v=7"></script>
     <script src="/assets/js/pages/therapist-portal/ratings.js?v=7"></script>

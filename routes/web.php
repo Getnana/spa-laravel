@@ -83,6 +83,10 @@ Route::prefix('api')->middleware('spa.auth')->group(function () {
         Route::get('ratings', [\App\Http\Controllers\Api\RatingController::class, 'index']);
         Route::get('ratings/{id}', [\App\Http\Controllers\Api\RatingController::class, 'show'])->whereNumber('id');
         Route::post('ratings', [\App\Http\Controllers\Api\RatingController::class, 'create']);
+        Route::get('inquiries', [\App\Http\Controllers\Api\InquiryController::class, 'index']);
+        Route::get('inquiries/{id}', [\App\Http\Controllers\Api\InquiryController::class, 'show'])->whereNumber('id');
+        Route::put('inquiries/{id}', [\App\Http\Controllers\Api\InquiryController::class, 'update'])->whereNumber('id');
+        Route::delete('inquiries/{id}', [\App\Http\Controllers\Api\InquiryController::class, 'delete'])->whereNumber('id');
     });
     Route::middleware('spa.role:therapist')->group(function () {
         Route::get('therapist/my-schedule', [\App\Http\Controllers\Api\TherapistController::class, 'mySchedule']);
@@ -104,11 +108,8 @@ Route::prefix('api')->middleware('spa.auth')->group(function () {
 });
 
 Route::view('/', 'spa');
-HEAD
 Route::get('/company-profile', [\App\Http\Controllers\PublicCompanyProfileController::class, 'index']);
 Route::post('/company-profile/booking', [\App\Http\Controllers\PublicCompanyProfileController::class, 'storeBooking']);
 Route::post('/company-profile/checkout', [\App\Http\Controllers\PublicCompanyProfileController::class, 'storeCheckout']);
 Route::post('/company-profile/partnership', [\App\Http\Controllers\PublicCompanyProfileController::class, 'storePartnership']);
-
- bce6f42d21eaf8b6c0a707cb1e15e70135305906
 Route::get('/{path}', fn () => view('spa'))->where('path', '(?!api(?:/|$)).*');
