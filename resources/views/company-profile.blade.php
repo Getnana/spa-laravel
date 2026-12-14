@@ -32,7 +32,7 @@
             }
         }
     </script>
-    <link rel="stylesheet" href="/assets/company-profile/company-profile.css?v=7">
+    <link rel="stylesheet" href="/assets/company-profile/company-profile.css?v=8">
 </head>
 <body class="bg-[#f5f3ea] text-gray-800 antialiased selection:bg-primary-200 selection:text-primary-900">
 
@@ -283,10 +283,10 @@
                             </h2>
                         </div>
 
-                        <div class="inline-flex flex-wrap gap-2 p-1.5 rounded-2xl bg-white/75 backdrop-blur-sm border border-primary-200/60 shadow-sm">
-                            <button type="button" data-story-tab="philosophy" class="story-tab px-4 py-2 rounded-xl text-xs font-semibold bg-primary-500 text-white shadow-sm transition">Filosofi Spa</button>
-                            <button type="button" data-story-tab="sanctuary" class="story-tab px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:text-primary-800 hover:bg-primary-50/70 transition">Ruang &amp; Fasilitas</button>
-                            <button type="button" data-story-tab="hygiene" class="story-tab px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:text-primary-800 hover:bg-primary-50/70 transition">Standar Terapi</button>
+                        <div class="inline-flex flex-wrap gap-2 p-1.5 rounded-2xl bg-white/85 backdrop-blur-sm border border-primary-200/60 shadow-sm">
+                            <button type="button" data-story-tab="philosophy" class="story-tab is-active px-4 py-2 rounded-xl text-xs font-semibold bg-primary-500 text-white shadow-sm transition">Filosofi Spa</button>
+                            <button type="button" data-story-tab="sanctuary" class="story-tab px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:text-primary-800 transition">Ruang &amp; Fasilitas</button>
+                            <button type="button" data-story-tab="hygiene" class="story-tab px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:text-primary-800 transition">Standar Terapi</button>
                         </div>
 
                         <div id="story-panel-content" class="glass-panel rounded-2xl p-5 sm:p-6 space-y-3 text-sm text-gray-700 leading-relaxed">
@@ -560,32 +560,35 @@
                                 <p class="text-xs font-bold uppercase tracking-wider text-primary-800">Metode Pembayaran di Outlet</p>
                                 <span class="text-[11px] text-gray-500 font-medium">Bayar saat di tempat</span>
                             </div>
-                            <div class="grid grid-cols-2 gap-2.5 text-xs font-semibold text-gray-700">
-                                <div class="payment-pill px-3.5 py-2.5 rounded-xl bg-white/85 border border-white flex items-center gap-2.5 shadow-sm">
-                                    <span class="w-7 h-7 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center flex-shrink-0">
+                            <div class="grid grid-cols-2 gap-2.5 text-xs font-semibold text-gray-700" id="payment-methods-grid">
+                                <button type="button" data-payment-method="qris" data-payment-note="QRIS: Scan langsung di meja kasir (mendukung GoPay, OVO, DANA, ShopeePay, dan m-Banking)." class="payment-pill px-3.5 py-2.5 rounded-xl flex items-center gap-2.5 shadow-sm">
+                                    <span class="payment-icon w-7 h-7 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center flex-shrink-0">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 3.75 9.375v-4.5ZM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 13.5 9.375v-4.5Z"/></svg>
                                     </span>
                                     <span>QRIS</span>
-                                </div>
-                                <div class="payment-pill px-3.5 py-2.5 rounded-xl bg-white/85 border border-white flex items-center gap-2.5 shadow-sm">
-                                    <span class="w-7 h-7 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center flex-shrink-0">
+                                </button>
+                                <button type="button" data-payment-method="transfer" data-payment-note="Transfer Bank: Tersedia rekening BCA, Mandiri, dan BRI — konfirmasi di resepsionis." class="payment-pill px-3.5 py-2.5 rounded-xl flex items-center gap-2.5 shadow-sm">
+                                    <span class="payment-icon w-7 h-7 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center flex-shrink-0">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18"/></svg>
                                     </span>
                                     <span>Transfer Bank</span>
-                                </div>
-                                <div class="payment-pill px-3.5 py-2.5 rounded-xl bg-white/85 border border-white flex items-center gap-2.5 shadow-sm">
-                                    <span class="w-7 h-7 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center flex-shrink-0">
+                                </button>
+                                <button type="button" data-payment-method="card" data-payment-note="Debit / Kredit: Mesin EDC tersedia di kasir untuk kartu Visa, Mastercard, dan GPN." class="payment-pill px-3.5 py-2.5 rounded-xl flex items-center gap-2.5 shadow-sm">
+                                    <span class="payment-icon w-7 h-7 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center flex-shrink-0">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/></svg>
                                     </span>
                                     <span>Debit / Kredit</span>
-                                </div>
-                                <div class="payment-pill px-3.5 py-2.5 rounded-xl bg-white/85 border border-white flex items-center gap-2.5 shadow-sm">
-                                    <span class="w-7 h-7 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center flex-shrink-0">
+                                </button>
+                                <button type="button" data-payment-method="cash" data-payment-note="Tunai di Outlet: Pembayaran langsung di resepsionis setelah sesi terapi selesai." class="payment-pill px-3.5 py-2.5 rounded-xl flex items-center gap-2.5 shadow-sm">
+                                    <span class="payment-icon w-7 h-7 rounded-lg bg-primary-50 text-primary-700 flex items-center justify-center flex-shrink-0">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"/></svg>
                                     </span>
                                     <span>Tunai di Outlet</span>
-                                </div>
+                                </button>
                             </div>
+                            <p id="payment-method-note" class="text-[11px] text-primary-800/90 bg-primary-50/80 border border-primary-200/60 rounded-xl px-3 py-2 transition-all duration-300">
+                                Klik salah satu metode pembayaran untuk melihat detailnya.
+                            </p>
                         </div>
                     </div>
 
@@ -906,6 +909,6 @@
     <!-- Safe Boot Payload from Laravel -->
     <script id="company-profile-boot" type="application/json">@json($bootPayload)</script>
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-    <script src="/assets/company-profile/company-profile.js?v=11"></script>
+    <script src="/assets/company-profile/company-profile.js?v=12"></script>
 </body>
 </html>

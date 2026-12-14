@@ -720,6 +720,7 @@
 
             document.querySelectorAll('.story-tab').forEach(b => {
                 const active = b === btn;
+                b.classList.toggle('is-active', active);
                 b.classList.toggle('bg-primary-500', active);
                 b.classList.toggle('text-white', active);
                 b.classList.toggle('shadow-sm', active);
@@ -730,6 +731,24 @@
 
             const panel = document.getElementById('story-panel-content');
             if (panel) panel.innerHTML = paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('');
+        });
+    });
+
+    // Interactive payment method pills
+    const paymentNote = document.getElementById('payment-method-note');
+    document.querySelectorAll('#payment-methods-grid .payment-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+            document.querySelectorAll('#payment-methods-grid .payment-pill').forEach(p => {
+                p.classList.toggle('is-selected', p === pill);
+            });
+            const note = pill.getAttribute('data-payment-note');
+            if (paymentNote && note) {
+                paymentNote.style.opacity = '0.4';
+                setTimeout(() => {
+                    paymentNote.textContent = note;
+                    paymentNote.style.opacity = '1';
+                }, 120);
+            }
         });
     });
 

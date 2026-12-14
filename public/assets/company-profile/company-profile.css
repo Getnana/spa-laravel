@@ -379,19 +379,83 @@ body {
     transform: rotate(180deg);
 }
 
-.payment-pill {
+.hero-live-pill {
+    background: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+        0 18px 40px -14px rgba(18, 22, 8, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.story-tab {
+    color: #4b5563;
     transition:
-        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.25s ease;
+}
+
+.story-tab:hover:not(.is-active) {
+    background-color: rgba(240, 242, 204, 0.65);
+    color: #5a5d12;
+}
+
+.story-tab.is-active {
+    background-color: #8c911d !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 16px -6px rgba(113, 117, 23, 0.55);
+}
+
+.payment-pill {
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+    background-color: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(226, 224, 206, 0.95);
+    transition:
+        transform 0.28s cubic-bezier(0.22, 1.28, 0.36, 1),
         border-color 0.25s ease,
         box-shadow 0.28s ease,
         background-color 0.25s ease;
 }
 
 .payment-pill:hover {
-    transform: translateY(-2px);
+    transform: translateY(-3px) scale(1.015);
     background-color: #ffffff;
-    border-color: rgba(164, 170, 38, 0.45);
-    box-shadow: 0 10px 20px -12px rgba(48, 56, 18, 0.22);
+    border-color: rgba(164, 170, 38, 0.6);
+    box-shadow: 0 12px 22px -12px rgba(48, 56, 18, 0.26);
+}
+
+.payment-pill:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.payment-pill .payment-icon {
+    transition: transform 0.28s cubic-bezier(0.22, 1.28, 0.36, 1), background-color 0.25s ease, color 0.25s ease;
+}
+
+.payment-pill:hover .payment-icon {
+    transform: scale(1.08) rotate(-4deg);
+}
+
+.payment-pill.is-selected {
+    background: linear-gradient(135deg, #fafbea 0%, #f0f2cc 100%);
+    border-color: #8c911d;
+    color: #44460e;
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 24px -12px rgba(113, 117, 23, 0.38),
+        0 0 0 2px rgba(164, 170, 38, 0.22);
+}
+
+.payment-pill.is-selected .payment-icon {
+    background-color: #8c911d !important;
+    color: #ffffff !important;
+    transform: scale(1.06);
 }
 
 /* Modal Pop-In Micro-Animation */
