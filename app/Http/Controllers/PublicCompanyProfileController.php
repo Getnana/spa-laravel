@@ -198,8 +198,11 @@ class PublicCompanyProfileController extends Controller
         $phone = $isEmail ? null : substr($contact, 0, 20);
 
         $bookingCode = DB::transaction(function () use ($validated, $serviceId, $therapistId, $startTime, $endTime, $email, $phone, $now, $request) {
-            // Find existing customer by email/phone or create a new customer
-            $customerQuery = DB::table('customers')->whereNull('deleted_at');
+            // Find existing customer by email/phone + name so different guests sharing a contact keep their own name
+            $customerName = trim($validated['name']);
+            $customerQuery = DB::table('customers')
+                ->whereNull('deleted_at')
+                ->whereRaw('LOWER(name) = ?', [mb_strtolower($customerName)]);
             if ($email) {
                 $customerQuery->where('email', $email);
             } else {
@@ -211,7 +214,7 @@ class PublicCompanyProfileController extends Controller
                 $customerId = (int) $existingCustomer->id;
             } else {
                 $customerId = (int) DB::table('customers')->insertGetId([
-                    'name'           => $validated['name'],
+                    'name'           => $customerName,
                     'phone'          => $phone,
                     'email'          => $email,
                     'total_visits'   => 0,
