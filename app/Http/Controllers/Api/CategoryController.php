@@ -31,6 +31,26 @@ class CategoryController extends Controller
         $data = $builder->orderBy('name', 'ASC')
             ->paginate($perPage, $page);
 
+        if (!empty($data)) {
+            $categoryIds = array_column($data, 'id');
+            $serviceModel = new ServiceModel();
+            $counts = $serviceModel
+                ->select('category_id, COUNT(*) as service_count')
+                ->whereIn('category_id', $categoryIds)
+                ->groupBy('category_id')
+                ->findAll();
+
+            $countMap = [];
+            foreach ($counts as $row) {
+                $countMap[$row['category_id']] = (int) $row['service_count'];
+            }
+
+            foreach ($data as &$category) {
+                $category['service_count'] = $countMap[$category['id']] ?? 0;
+            }
+            unset($category);
+        }
+
         return response()->json([
             'status'  => true,
             'message' => 'Categories retrieved successfully.',
