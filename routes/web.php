@@ -77,7 +77,7 @@ Route::prefix('api')->middleware('spa.auth')->group(function () {
         Route::get('transactions', [\App\Http\Controllers\Api\TransactionController::class, 'index']);
         Route::get('transactions/{id}', [\App\Http\Controllers\Api\TransactionController::class, 'show'])->whereNumber('id');
         Route::put('transactions/{id}', [\App\Http\Controllers\Api\TransactionController::class, 'update'])->whereNumber('id');
-        Route::delete('transactions/{id}', [\App\Http\Controllers\Api\TransactionController::class, 'delete'])->whereNumber('id');
+        
         Route::post('transactions/manual', [\App\Http\Controllers\Api\TransactionController::class, 'manualCreate']);
         Route::post('transactions/from-booking', [\App\Http\Controllers\Api\TransactionController::class, 'create']);
         Route::get('ratings', [\App\Http\Controllers\Api\RatingController::class, 'index']);
